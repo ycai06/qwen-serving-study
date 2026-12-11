@@ -1,0 +1,39 @@
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index d6be656..bacd9a5 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -1,5 +1,6 @@
+ #include "server-context.h"
+ #include <atomic>
++#include <cstdlib>
+ #include <thread>
+ #include "base64.hpp"
+ #include "server-chat.h"
+@@ -4104,6 +4105,7 @@ private:
+                             if (slot.task->params.cache_prompt && !slot.task->is_stateless()) {
+                                 // reuse any previously computed tokens that are common with the new prompt
+                                 n_past = slot.prompt.tokens.get_common_prefix(input_tokens);
++                                SLT_TRC(slot, "study shared prefix = %d\n", n_past);
+ 
+                                 // the children start from the shared prefix, do not go past it
+                                 if (slot.task->n_tokens_shared > 0) {
+@@ -4491,9 +4493,16 @@ private:
+                         //  - 4
+                         // ref: https://github.com/ggml-org/llama.cpp/pull/20288
+                         if (do_checkpoint) {
+-                            static const int checkpoint_offsets[] = {4 + n_ubatch, 4};
+-
+-                            bool should_break = false;
++                            // For short edits, experiment with replacing the distant split
++                            // or keeping it as a fallback. The decode microbatch is unchanged.
++                            static const char * mode = std::getenv("QWEN_TAIL_POLICY");
++                            static const bool replace = mode && std::string(mode) == "replace";
++                            static const bool extra   = mode && std::string(mode) == "extra";
++                            const int near_offset = 4 + std::min<int>(64, n_ubatch);
++                            const int checkpoint_offsets[] = {replace ? near_offset : 4 + n_ubatch, 4};
++
++                            bool should_break = extra && slot.task->n_tokens() ==
++                                    slot.prompt.n_tokens() + std::min(n_batch, near_offset);
+                             for (int offset : checkpoint_offsets) {
+                                 const int n_last = std::min(n_batch, offset);
+                                 if (slot.task->n_tokens() == slot.prompt.n_tokens() + n_last) {

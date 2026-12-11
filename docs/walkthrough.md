@@ -39,7 +39,7 @@ Qwen4 combines Gated DeltaNet layers, which carry a running state, with sparse a
 
 The benchmark configured a microbatch of 512 tokens, the maximum chunk size for a physical batch. When checkpointing applies, this server version schedules potential boundaries 4 and 4 + 512 tokens before the end of the earlier prompt. Other conditions govern whether a snapshot is saved. [Boundary calculation and save conditions](https://github.com/ggml-org/llama.cpp/blob/1579b02545274244eb159d204218d8dfab37baf0/tools/server/server-context.cpp#L4488-L4570)
 
-Suppose the previous prompt had 1,000 tokens and the new one has 1,001. If the edit invalidates the snapshot at token 996 and the server restores the one at 484, it must process 1,001 − 484 = **517** tokens. This example explains how the count could arise. The original measurements recorded counts, not which snapshot was restored. To test the mechanism, change the microbatch size while keeping the requests fixed, then compare the restored position with the first changed token. Smaller chunks can also make the initial request slower.
+Suppose the previous prompt had 1,000 tokens and the new one has 1,001. If the edit invalidates the snapshot at token 996 and the server restores the one at 484, it must process 1,001 − 484 = **517** tokens. This example explains how the count could arise. The original measurements recorded counts, not which snapshot was restored. The [instrumented follow-up](checkpoints.md) logs both the longest shared prefix and the actual restored position, and changes checkpoint spacing independently of microbatch size.
 
 ## Three questions to be ready for
 

@@ -1,0 +1,102 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5080, 595.112.07, 16303 MiB",
+  "flags": [
+    "--fit",
+    "off",
+    "--n-gpu-layers",
+    "99",
+    "--n-cpu-moe",
+    "27",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--parallel",
+    "1",
+    "--flash-attn",
+    "on",
+    "--cache-ram",
+    "0",
+    "--batch-size",
+    "2048",
+    "--reasoning",
+    "off",
+    "--threads",
+    "10",
+    "--threads-batch",
+    "12",
+    "--verbosity",
+    "4",
+    "--no-webui",
+    "--log-colors",
+    "off"
+  ],
+  "arms": {
+    "stock-512": [
+      512,
+      "stock"
+    ],
+    "stock-256": [
+      256,
+      "stock"
+    ],
+    "stock-128": [
+      128,
+      "stock"
+    ],
+    "replace-512": [
+      512,
+      "replace"
+    ],
+    "extra-512": [
+      512,
+      "extra"
+    ]
+  },
+  "schedule": [
+    [
+      0,
+      "stock-512"
+    ],
+    [
+      0,
+      "stock-256"
+    ],
+    [
+      0,
+      "replace-512"
+    ],
+    [
+      0,
+      "stock-128"
+    ],
+    [
+      0,
+      "extra-512"
+    ],
+    [
+      1,
+      "extra-512"
+    ],
+    [
+      1,
+      "stock-128"
+    ],
+    [
+      1,
+      "replace-512"
+    ],
+    [
+      1,
+      "stock-256"
+    ],
+    [
+      1,
+      "stock-512"
+    ]
+  ],
+  "model": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+  "patch_sha256": "516e639c1611fc9c48ec34cf19fdfe3dd58a05e7a048ea07525169f87a772020"
+}
