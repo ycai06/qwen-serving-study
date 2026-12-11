@@ -1,0 +1,12 @@
+.work/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.gguf
+*.safetensors
+*.tmp
+.env*
+finish-local.sh
+runs/
+.pytest_cache/

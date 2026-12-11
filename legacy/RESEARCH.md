@@ -1,0 +1,9 @@
+# Does prefix reuse change answers on this Qwen installation?
+
+The llama.cpp server documentation explicitly warns that prompt caching can change output because different batch sizes can yield slightly different logits. A changed answer by itself therefore cannot diagnose a software defect. See [server documentation](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md). Qwen's architecture combines recurrent Gated DeltaNet layers with sparse attention and a mixture of experts. See the [model card](https://huggingface.co/Qwen/Qwen4-35B-A3B).
+
+The narrow question is whether cache-associated variation exceeds repeat variation on the local quantized checkpoint, and whether it affects exact correctness under the deployed chat template. Each question has a known integer answer, and each four-measurement block uses ABBA or BAAB order. The shuffled schedule covers 46 question indices, three source lengths and two input formats. Experimental unit is the question within a format and length. Repetitions are diagnostics, not independent samples. The elapsed budget can truncate the schedule. The workload uses a single synthetic family and short output limits. Prompt processing, token generation and full client time are recorded when exposed by the server. Raw outputs allow independent rescoring.
+
+The [rerun command](README.md) writes each complete block and the final summary under a new run directory. Cached arms should be interpreted in light of actual cache_n, since the runtime can reuse fewer tokens than the nominal shared prefix. A zero cache count means reuse was requested but did not occur.
+
+The expanded study removes the pilot's newline stop so formatting failures can be distinguished from wrong integers. The first-integer metric is exploratory and can accept an answer with an incorrect explanation. The raw and chat interfaces exercise different templates, so absolute scores should be compared within each interface.
