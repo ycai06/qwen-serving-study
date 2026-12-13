@@ -33,7 +33,7 @@ def post(base, endpoint, payload):
 
 
 @contextmanager
-def server(binary, model, arm, log):
+def server(binary, model, arm, log, *, flags=FLAGS):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -51,7 +51,7 @@ def server(binary, model, arm, log):
         str(port),
         "--ubatch-size",
         str(ubatch),
-        *FLAGS,
+        *flags,
     ]
     with log.open("wb") as stream:
         proc = subprocess.Popen(args, env=env, stdout=stream, stderr=subprocess.STDOUT)
