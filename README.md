@@ -1,8 +1,14 @@
 # How much code does Qwen read twice?
 
+**An extra llama.cpp checkpoint made follow-ups faster on unchanged files, but it took several requests to pay off.** With Qwen4-35B-A3B on one RTX 5080, the default policy won all eight two-request comparisons on unchanged files. In a separate test on four files, the extra checkpoint pulled ahead on all four by the third follow-up.
+
+## Why the server repeats work
+
 A coding assistant gets the same file and a new question. The prompts share 697 tokens, but the server resumes at token 193. **Why does it read 504 unchanged tokens again?**
 
-The answer lies in how llama.cpp saves and restores model state. In a matched example, a small C++ change let the server resume at token 641. That left **56 repeated tokens and 12 new ones**. The same model, prompt, and physical batch size ran on both sides.
+In one [recorded trial](docs/checkpoints.md#inspect-a-matched-trace), llama.cpp saved state at tokens 13, 193 and 705. The prompts diverged before 705, so the latest usable checkpoint was 193. That left **697 − 193 = 504** unchanged tokens to process again.
+
+The modified server saved an additional checkpoint at token 641, keeping the model, prompts and microbatch size fixed. The server then processed **56 unchanged tokens and 12 new ones**.
 
 [See the C++ change](patches/short-tail.patch) · [Follow a trace](docs/checkpoints.md#inspect-a-matched-trace) · [Reproduce the study](docs/reproduce.md) · [Read the beginner walkthrough](docs/walkthrough.md)
 
@@ -10,9 +16,9 @@ The answer lies in how llama.cpp saves and restores model state. In a matched ex
 
 ## The tradeoff
 
-Qwen4-35B-A3B carries a running state through parts of the model. After a change, the server can resume from a saved state that precedes the edit. The default server tries to save a checkpoint four tokens from the end and another one microbatch farther back. With a batch of 512, even a small change can send it 516 tokens back. [Model architecture](https://huggingface.co/Qwen/Qwen4-35B-A3B#model-overview) · [Server source](https://github.com/ggml-org/llama.cpp/blob/1579b02545274244eb159d204218d8dfab37baf0/tools/server/server-context.cpp#L4488-L4570)
+Qwen4-35B-A3B carries a running state through parts of the model. After a change, the server can resume from a saved state that precedes the edit. The default server tries to save a checkpoint four tokens from the end and another one microbatch farther back. With a microbatch of 512, even a small change can send it 516 tokens back. [Model architecture](https://huggingface.co/Qwen/Qwen4-35B-A3B#model-overview) · [Server source](https://github.com/ggml-org/llama.cpp/blob/1579b02545274244eb159d204218d8dfab37baf0/tools/server/server-context.cpp#L4488-L4570)
 
-The experiment compares moving the second checkpoint closer with adding a third checkpoint. Moving it made some earlier edits costlier. Adding one kept the fallback but required an extra batch boundary and about **63 MiB of saved state**.
+The experiment compares moving the second checkpoint closer with adding a third checkpoint. Moving it made some earlier edits costlier. Adding one kept the fallback but required an extra batch boundary and about **63 MiB per additional snapshot** according to the server trace. The study sampled GPU memory after each case and did not measure peak GPU usage.
 
 | Median on the same eight short-question cases | Default | Extra checkpoint |
 |---|---:|---:|
@@ -22,9 +28,11 @@ The experiment compares moving the second checkpoint closer with adding a third 
 | Input tokens processed on follow-up | 516 | 68 |
 | Correct follow-ups | 8/8 | 8/8 |
 
-The extra checkpoint won all eight follow-ups, but the cost of saving state outweighed the gain in the median two-request session. On six earlier code edits with a new question, it retained the original fallback position yet slowed median follow-ups from **807 to 1,161 ms**. The additional split can cost time even when both policies process the same number of tokens.
+Pairing the same prompts across policies, the extra checkpoint saved a median **208 ms on the follow-up** but added **164 ms across both requests**. These are medians of per-case differences. The table shows each policy’s median separately. Each case ran once per policy, and times include the complete response.
 
-**What happens after seven requests?** In a separate run on four random modules, the median cumulative time for one initial question and six follow-ups went from **6.36 s to 5.48 s**. By the third follow-up the extra checkpoint was ahead on all four modules. Both policies answered all 28 questions correctly. Every turn resends the same file with a new question. This test measures repeated source lookup with short answers.
+**Earlier edits changed the result.** When both the code and question changed, the extra checkpoint lost all six follow-ups despite matching the default’s median input count of 516 tokens. When the code changed the answer to the same question, it won two of six. The experiment changed both checkpoint placement and batch boundaries, so it cannot isolate how much time each contributed. [Paired results by workload](docs/checkpoints.md#does-the-extra-checkpoint-recover-its-setup-cost)
+
+**What happens after seven requests?** In a separate run on four random modules, the median cumulative time for one initial question and six follow-ups went from **6.36 s to 5.48 s**. After two follow-ups the extra checkpoint was ahead on two of four modules. After three it led on all four and stayed ahead through six. Both policies answered all 28 questions correctly. Every turn resends the same file with a new question. These four sessions show when the initial cost was recovered for short lookups on unchanged files. The crossover could shift with different hardware, longer answers or edits.
 
 ![Cumulative savings by follow-up across four files](docs/session-savings.png)
 
@@ -32,7 +40,7 @@ The extra checkpoint won all eight follow-ups, but the cost of saving state outw
 
 The runtime study covers 115 trials across five policies on a single RTX 5080 with some expert weights on the CPU. Every policy answered all 20 generated questions correctly, including 12 edited prompts checked against an uncached copy. These are the same 20 cases repeated across policies.
 
-Each policy scored **0/3** on the more demanding CPython examples. The 16-token output cap cut off explanations. I repeated the three questions with a grammar that accepts only integers. Both the default and extra-checkpoint policies still answered all three incorrectly, even with caching disabled. This small check limits the claim to server behavior on the measured requests.
+Each policy scored **0/3** on the more demanding CPython examples. The 16-token output cap cut off explanations. I repeated the three questions with a grammar that accepts only integers. Both the default and extra-checkpoint policies still answered all three incorrectly, even with caching disabled. Cached and uncached integers sometimes differed. For example, the default returned 23 and 31 for a question whose answer was 24. These results do not establish that caching preserves output quality.
 
 [Full breakdown and failure cases](docs/checkpoints.md) · [Seven-turn and answer-format checks](docs/diagnostics.md) · [CPython sources and labels](docs/holdout.md)
 
@@ -42,7 +50,7 @@ In a separate client experiment, changing request IDs at the start of a prompt p
 
 ![Paired follow-up latency measurements by input length](docs/layout-latency.png)
 
-All 647 paired follow-ups were faster with the ID last. Exact answers fell from 641 to 638. The functions had a predictable relationship between names and answers. The new study randomizes values and checks edited code against uncached answers. The two studies use different serving settings and workloads, so their speedups cannot be multiplied.
+All 647 paired follow-ups were faster with the ID last. Eight previously correct answers became wrong and five wrong answers became correct, bringing the total from 641 to 638 out of 647. The functions had a predictable relationship between names and answers. The new study randomizes values and checks edited code against uncached answers. The two studies use different serving settings and workloads, so their speedups cannot be multiplied.
 
 [Original data](layout.jsonl) · [Paired analysis and errors](docs/layout-results.md) · [Earlier pilots](legacy/README.md)
 

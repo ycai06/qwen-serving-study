@@ -46,6 +46,19 @@ Processed includes new input. Replayed counts only unchanged tokens processed ag
 | replace-512 | 71 | 42 | 1964 | 947 | 2911 | 0/3 | 3/3 |
 | extra-512 | 71 | 42 | 2381 | 948 | 3311 | 0/3 | 3/3 |
 
+## Does the extra checkpoint recover its setup cost?
+
+Each saving is stock-512 time minus extra-512 time for the same case. Positive values favor the extra checkpoint. We take the median after subtracting, so these values can differ from the difference between the medians above. Wins count strictly faster cases regardless of correctness.
+
+| Workload | Follow-up saving (ms) | Follow-up wins | Two-turn saving (ms) | Two-turn wins |
+|---|---:|---:|---:|---:|
+| New question, unchanged code | +208 | 8/8 | -164 | 0/8 |
+| New question and an earlier code change | -343 | 0/6 | -677 | 0/6 |
+| Changed answer, same question | -361 | 2/6 | -694 | 0/6 |
+| CPython excerpts | +382 | 3/3 | -107 | 0/3 |
+
+The CPython timings include truncated answers. For longer sessions on unchanged files, see the [separate seven-request experiment](diagnostics.md).
+
 ## Inspect a matched trace
 
 The same question about function 19 appears in every arm. Offsets count tokens from the start of the prime.

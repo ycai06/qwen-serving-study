@@ -94,12 +94,13 @@ def summarize(rows):
         "",
     ]
     reference = {r["id"]: r for r in rows if r["arm"] == "stock-512"}
-    for kind, title in [
+    groups = [
         ("suffix", "New question, unchanged code"),
         ("medium", "New question and an earlier code change"),
         ("edit", "Changed answer, same question"),
         ("cpython", "CPython excerpts"),
-    ]:
+    ]
+    for kind, title in groups:
         lines.extend(
             [
                 f"### {title}",
@@ -125,6 +126,34 @@ def summarize(rows):
                 f"{median(second):.0f} | {total:.0f} | {sum(map(exact, group))}/{n} | {win_text} |"
             )
         lines.append("")
+
+    lines.extend([
+        "## Does the extra checkpoint recover its setup cost?",
+        "",
+        "Each saving is stock-512 time minus extra-512 time for the same case. "
+        "Positive values favor the extra checkpoint. We take the median after subtracting, "
+        "so these values can differ from the difference between the medians above. "
+        "Wins count strictly faster cases regardless of correctness.",
+        "",
+        "| Workload | Follow-up saving (ms) | Follow-up wins | Two-turn saving (ms) | Two-turn wins |",
+        "|---|---:|---:|---:|---:|",
+    ])
+    for kind, title in groups:
+        group = [r for r in rows if r["arm"] == "extra-512" and r["kind"] == kind]
+        cells = [title]
+        for steps in [("follow",), ("prime", "follow")]:
+            savings = [
+                sum(reference[r["id"]][step]["seconds"] - r[step]["seconds"] for step in steps)
+                for r in group
+            ]
+            cells.extend([f"{1000 * median(savings):+.0f}", f"{sum(v > 0 for v in savings)}/{len(group)}"])
+        lines.append("| " + " | ".join(cells) + " |")
+    lines.extend([
+        "",
+        "The CPython timings include truncated answers. For longer sessions on unchanged "
+        "files, see the [separate seven-request experiment](diagnostics.md).",
+        "",
+    ])
 
     lines.extend(
         [
