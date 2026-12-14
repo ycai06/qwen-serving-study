@@ -9,7 +9,10 @@ ROOT = Path(__file__).resolve().parent
 
 
 def main():
-    for line in (ROOT / "results/checkpoints/SHA256SUMS").read_text().splitlines():
+    for line in (
+        (ROOT / "results/checkpoints/SHA256SUMS").read_text().splitlines()
+        + (ROOT / "results/cpu/SHA256SUMS").read_text().splitlines()
+    ):
         expected, path = line.split(maxsplit=1)
         if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != expected:
             raise ValueError(f"Artifact changed: {path}")
@@ -19,6 +22,7 @@ def main():
         ["holdout.py"],
         ["report.py", "--check"],
         ["diagnostics.py", "--check"],
+        ["cpu_report.py", "--check"],
         ["-m", "unittest", "discover", "-s", "tests"],
     ]:
         subprocess.run([sys.executable, *args], check=True, cwd=ROOT)

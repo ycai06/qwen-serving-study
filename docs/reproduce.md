@@ -56,3 +56,32 @@ python3 layout_bench.py --pairs 12
 ```
 
 Remove `--dry-run` from the first command to send all 2,588 requests in recorded order. Replaying the request schedule does not reproduce desktop load or server restarts. The [legacy archive](../legacy/README.md) contains the original pilots and their limitations.
+
+## CPU crossover study
+
+Use the same pinned build and the same two GGUF shards as above. The runner hashes both shards before starting and hides CUDA from its child processes. Each pair of blocks uses three new files, two usage patterns, two policies and both policy orders. A minimal run collects 168 timed requests. Use an even block count to complete every crossover.
+
+```bash
+nice -n 8 python3 cpu_sessions.py --model "$QWEN_GGUF" --blocks 2 --output runs/cpu-demo
+python3 cpu_report.py --input runs/cpu-demo
+```
+
+The optional `--until` argument takes a Unix timestamp and stops collection between requests. The runner writes one line per completed session. The report requires whole sets of 24 sessions. If a time limit interrupts a set, keep the raw log and prepare an analysis directory with the complete prefix.
+
+```bash
+mkdir -p runs/cpu-complete
+cp runs/cpu-demo/config.json runs/cpu-complete/
+n=$(wc -l < runs/cpu-demo/sessions.jsonl)
+head -n "$((n / 24 * 24))" runs/cpu-demo/sessions.jsonl > runs/cpu-complete/sessions.jsonl
+python3 cpu_report.py --input runs/cpu-complete
+```
+
+To regenerate the published report from the archived data run `python3 cpu_report.py`. The [protocol](cpu-protocol.md) explains the analysis unit and exclusion rule.
+
+For the exploratory reversal, run the command below with the same build and weights. To include it in a local report, copy the resulting `reverse.jsonl` beside the complete CPU sessions before running the report generator.
+
+```bash
+nice -n 8 python3 reverse_probe.py --model "$QWEN_GGUF" --output runs/reversal-demo
+cp runs/reversal-demo/reverse.jsonl runs/cpu-complete/
+python3 cpu_report.py --input runs/cpu-complete
+```

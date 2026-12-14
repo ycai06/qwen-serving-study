@@ -1,6 +1,8 @@
 # How much code does Qwen read twice?
 
-**An extra llama.cpp checkpoint made follow-ups faster on unchanged files, but it took several requests to pay off.** With Qwen4-35B-A3B on one RTX 5080, the default policy won all eight two-request comparisons on unchanged files. In a separate test on four files, the extra checkpoint pulled ahead on all four by the third follow-up.
+**An extra llama.cpp checkpoint cut repeated work. How soon it saved time depended on the serving setup.** With Qwen4-35B-A3B on one RTX 5080, the default policy won all eight two-request comparisons on unchanged files. In a separate test on four files, the extra checkpoint pulled ahead on all four by the third follow-up.
+
+On CPU alone, the extra checkpoint was ahead by the **first follow-up** across 54 synthetic files after averaging both policy orders. An edit near the end still benefited, while a middle edit cost extra time. [CPU results](docs/cpu-results.md) · [Run the study](docs/reproduce.md)
 
 ## Why the server repeats work
 
@@ -14,7 +16,7 @@ The modified server saved an additional checkpoint at token 641, keeping the mod
 
 ![Comparison of five checkpoint policies for short questions and earlier code changes](docs/checkpoint-positions.png)
 
-## The tradeoff
+## RTX 5080 with CPU expert offload
 
 Qwen4-35B-A3B carries a running state through parts of the model. After a change, the server can resume from a saved state that precedes the edit. The default server tries to save a checkpoint four tokens from the end and another one microbatch farther back. With a microbatch of 512, even a small change can send it 516 tokens back. [Model architecture](https://huggingface.co/Qwen/Qwen4-35B-A3B#model-overview) · [Server source](https://github.com/ggml-org/llama.cpp/blob/1579b02545274244eb159d204218d8dfab37baf0/tools/server/server-context.cpp#L4488-L4570)
 
@@ -36,13 +38,31 @@ Pairing the same prompts across policies, the extra checkpoint saved a median **
 
 ![Cumulative savings by follow-up across four files](docs/session-savings.png)
 
-### Correctness under edits
+### Correctness under edits on the hybrid setup
 
 The runtime study covers 115 trials across five policies on a single RTX 5080 with some expert weights on the CPU. Every policy answered all 20 generated questions correctly, including 12 edited prompts checked against an uncached copy. These are the same 20 cases repeated across policies.
 
 Each policy scored **0/3** on the more demanding CPython examples. The 16-token output cap cut off explanations. I repeated the three questions with a grammar that accepts only integers. Both the default and extra-checkpoint policies still answered all three incorrectly, even with caching disabled. Cached and uncached integers sometimes differed. For example, the default returned 23 and 31 for a question whose answer was 24. These results do not establish that caching preserves output quality.
 
 [Full breakdown and failure cases](docs/checkpoints.md) · [Seven-turn and answer-format checks](docs/diagnostics.md) · [CPython sources and labels](docs/holdout.md)
+
+## CPU-only extension
+
+I ran both policies in both orders on 18 files at each of three lengths. Each session started with an uncached request and included six follow-ups. The **mixed** sessions changed a middle function on request 4 and the penultimate function on request 6. Each edit changed the correct answer to the previous question.
+
+| Functions | Seven requests, unchanged file | Seven requests, mixed | Middle edit alone | Penultimate edit alone |
+|---:|---:|---:|---:|---:|
+| 32 | 24.60 s saved | 19.93 s saved | 0.40 s slower | 4.19 s saved |
+| 48 | 27.62 s saved | 22.30 s saved | 0.45 s slower | 4.59 s saved |
+| 96 | 28.59 s saved | 23.49 s saved | 0.22 s slower | 4.88 s saved |
+
+Each cell is the median paired benefit or cost of the extra checkpoint after averaging both orders per file. The edit columns isolate individual requests and are exploratory.
+
+**Why location matters.** On the 96-function files, the middle edit invalidated both tail checkpoints. Both policies processed 1,368 tokens. The penultimate edit left the extra checkpoint usable, reducing processed input from 516 to 68 tokens. Every file showed the same direction of timing change for each edit type. A [separate check on one new file](docs/cpu-results.md#what-if-the-late-edit-comes-first) reversed the edit order and found the same pattern in both policy orders.
+
+Both policies returned the expected integer on every measured request (3,024 total, including repeats). These synthetic lookups have short answers. The CPU run and earlier hybrid run used different files and background workloads, so their timing gap cannot be attributed to hardware alone.
+
+[Results by turn and order](docs/cpu-results.md) · [Protocol](docs/cpu-protocol.md) · [Runner](cpu_sessions.py) · [Raw CPU sessions](results/cpu/sessions.jsonl)
 
 ## Where the question came from
 

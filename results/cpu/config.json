@@ -1,0 +1,53 @@
+{
+  "flags": [
+    "--fit",
+    "off",
+    "--n-gpu-layers",
+    "0",
+    "--n-cpu-moe",
+    "0",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--parallel",
+    "1",
+    "--flash-attn",
+    "on",
+    "--cache-ram",
+    "0",
+    "--batch-size",
+    "2048",
+    "--reasoning",
+    "off",
+    "--threads",
+    "10",
+    "--threads-batch",
+    "12",
+    "--verbosity",
+    "4",
+    "--no-webui",
+    "--log-colors",
+    "off",
+    "--device",
+    "none"
+  ],
+  "weights": [
+    {
+      "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+      "bytes": 24719106144,
+      "sha256": "df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6"
+    },
+    {
+      "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+      "bytes": 11520258240,
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    }
+  ],
+  "binary_sha256": "da344c413248dcadc868c097f88ee987783c5975b32568c99c28d82949f2308c",
+  "patch_sha256": "516e639c1611fc9c48ec34cf19fdfe3dd58a05e7a048ea07525169f87a772020",
+  "cpu": "Intel(R) Core(TM) Ultra 9 285K",
+  "start_utc": 1797196855
+}
