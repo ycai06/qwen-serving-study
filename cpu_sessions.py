@@ -1,4 +1,4 @@
-"""Matched CPU-only crossover study. Each block runs both policies on six sessions."""
+"""Matched CPU or hybrid crossover study. Each block runs both policies on six sessions."""
 
 import argparse
 import hashlib
@@ -6,6 +6,7 @@ import json
 import os
 import random
 import time
+import subprocess
 from pathlib import Path
 
 from checkpoint_bench import FLAGS, ROOT, ask, server
@@ -55,7 +56,9 @@ def prompts(block, size, mode):
 
 
 def collect(args):
-    os.environ["CUDA_VISIBLE_DEVICES"] = ""
+    flags = FLAGS if args.hybrid else CPU_FLAGS
+    if not args.hybrid:
+        os.environ["CUDA_VISIBLE_DEVICES"] = ""
     args.output.mkdir(parents=True, exist_ok=False)
     manifest = json.loads((ROOT / "results/checkpoints/weights.json").read_text())
     if args.model.name != manifest[0]["file"]:
@@ -64,7 +67,7 @@ def collect(args):
         if digest(args.model.with_name(shard["file"])) != shard["sha256"]:
             raise ValueError("Weight digest mismatch")
     config = {
-        "flags": CPU_FLAGS,
+        "flags": flags,
         "weights": manifest,
         "binary_sha256": digest(args.binary),
         "patch_sha256": digest(ROOT / "patches/short-tail.patch"),
@@ -75,12 +78,17 @@ def collect(args):
         ),
         "start_utc": int(time.time()),
     }
+    if args.hybrid:
+        config["gpu"] = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=name,driver_version,memory.total", "--format=csv,noheader"],
+            text=True,
+        ).strip()
     (args.output / "config.json").write_text(json.dumps(config, indent=2) + "\n")
     with (args.output / "sessions.jsonl").open("x") as out:
         for block in range(args.blocks):
             for arm in POLICIES[:: 1 if block % 2 == 0 else -1]:
                 log = args.output / f"{block}-{arm}.log"
-                with server(args.binary, args.model, arm, log, flags=CPU_FLAGS) as (
+                with server(args.binary, args.model, arm, log, flags=flags) as (
                     base,
                     _,
                 ):
@@ -127,6 +135,7 @@ if __name__ == "__main__":
     )
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--hybrid", action="store_true", help="Use the original CUDA and CPU expert split")
     parser.add_argument("--blocks", type=int, default=2)
     parser.add_argument(
         "--until",
