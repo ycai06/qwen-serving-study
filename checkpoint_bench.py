@@ -33,14 +33,14 @@ def post(base, endpoint, payload):
 
 
 @contextmanager
-def server(binary, model, arm, log, *, flags=FLAGS):
+def server(binary, model, arm, log, *, flags=FLAGS, policy_override=None):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
     base = f"http://127.0.0.1:{port}"
     ubatch, policy = ARMS[arm]
     env = {k: v for k, v in os.environ.items() if not k.startswith("LLAMA_ARG_")}
-    env["QWEN_TAIL_POLICY"] = policy
+    env["QWEN_TAIL_POLICY"] = policy_override or policy
     args = [
         str(binary),
         "--model",

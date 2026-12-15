@@ -85,3 +85,82 @@ nice -n 8 python3 reverse_probe.py --model "$QWEN_GGUF" --output runs/reversal-d
 cp runs/reversal-demo/reverse.jsonl runs/cpu-complete/
 python3 cpu_report.py --input runs/cpu-complete
 ```
+
+## Hybrid replay, checkpoint placement and transfer
+
+### Verify the published tables offline
+
+These commands rebuild the published reports and SVG from saved measurements. Omit `--check` to rewrite the corresponding artifact. The three report scripts accept `--input` to print a report from a fresh run.
+
+```bash
+python3 hybrid_report.py --check
+python3 hybrid_figure.py --check
+python3 placement_uncertainty.py --check
+python3 placement_report.py --check
+python3 transfer_report.py --check
+```
+
+### Build the two servers
+
+Use the prerequisites and `QWEN_GGUF` from [the build instructions](#build-the-checkpoint-experiment). Make sure `nvcc` and `nvidia-smi` are available. Both scripts pin llama.cpp b12977 at `1579b02545274244eb159d204218d8dfab37baf0` and build the CUDA Release target with CMake and Ninja. They default to `CUDA_ARCH=120a-real` and `JOBS=6`. The patches each apply directly to the pinned source. Keep the two source trees and builds separate.
+
+| Command | Source | Patch | Executable |
+|---|---|---|---|
+| `bash build.sh` | `.work/llama.cpp` | [short-tail](../patches/short-tail.patch) | `.work/build/bin/llama-server` |
+| `bash build-placement.sh` | `.work/placement-src` | [placement](../patches/placement.patch) | `.work/placement-build/bin/llama-server` |
+
+Run one collection at a time, using a new output directory for each. The GPU runs use one slot, 4,096 context tokens, a 512-token microbatch and 27 CPU MoE layers with automatic fitting disabled. The runners check both weight digests and start private servers. Keep the local logs to check device placement.
+
+### Replay the same files on CPU and GPU
+
+Use the first build for both runs. The full replay uses 36 blocks per device. For a smaller test, set the same positive even block count on both commands.
+
+```bash
+nice -n 8 python3 cpu_sessions.py --model "$QWEN_GGUF" --blocks 36 --output runs/cpu-pair
+python3 cpu_sessions.py --hybrid --model "$QWEN_GGUF" --blocks 36 --output runs/hybrid-pair
+python3 hybrid_report.py --cpu runs/cpu-pair --input runs/hybrid-pair
+```
+
+The report requires matching CPU model names, executable and patch digests, weight manifests, session schedules and prompt hashes. Omitting `--cpu` selects the published CPU archive. A local rebuild can have a different executable digest even at the same revision, so use the two fresh runs above when comparing on another host.
+
+### Sweep positions and test the CPython excerpts
+
+Use the second build for both commands. The [protocol](placement-protocol.md) specifies a 64-block sweep. For a short run use four blocks. The transfer command below runs a single balanced cycle. To match the archived transfer sample, set its block count to the number of lines in `results/transfer/trials.jsonl` divided by 16.
+
+```bash
+python3 placement.py --model "$QWEN_GGUF" --blocks 64 --output runs/placement-local
+python3 placement_report.py --input runs/placement-local
+python3 transfer.py --model "$QWEN_GGUF" --blocks 4 --output runs/transfer-local
+python3 transfer_report.py --input runs/transfer-local
+```
+
+Each four-block cycle runs four policies per block. The sweep has 13 cases per policy and stores uncached controls under stock only. Transfer has four cases per policy and stores an uncached control under every policy. The three CPython cases use an integer grammar. The repeated synthetic case uses unconstrained decoding.
+
+### Keep only complete policy cycles
+
+Both four-policy runners accept `--until` as a Unix timestamp. They check the deadline before a policy or trial, so unfinished work can run past it. Wait for collection to exit before preparing a report. Keep the raw files intact. The Bash example copies only complete cycles into new directories and requires at least one cycle per run.
+
+```bash
+prepare_complete_cycles() (
+    set -eu
+    source_dir=$1
+    rows_per_cycle=$2
+    target_dir="$source_dir-complete"
+    rows=$(wc -l < "$source_dir/trials.jsonl")
+    keep=$((rows / rows_per_cycle * rows_per_cycle))
+    if [ "$keep" -eq 0 ]; then
+        echo "No complete cycle in $source_dir" >&2
+        exit 1
+    fi
+    mkdir "$target_dir"
+    cp "$source_dir/config.json" "$target_dir/"
+    head -n "$keep" "$source_dir/trials.jsonl" > "$target_dir/trials.jsonl"
+    echo "Kept $keep of $rows rows in $target_dir"
+)
+prepare_complete_cycles runs/placement-local 208 &&
+    python3 placement_report.py --input runs/placement-local-complete
+prepare_complete_cycles runs/transfer-local 64 &&
+    python3 transfer_report.py --input runs/transfer-local-complete
+```
+
+The reports validate the retained rows against the deterministic schedule. If a row is missing or invalid within a cycle, inspect the logs and repeat the run in a new directory.

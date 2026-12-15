@@ -1,0 +1,52 @@
+{
+  "flags": [
+    "--fit",
+    "off",
+    "--n-gpu-layers",
+    "99",
+    "--n-cpu-moe",
+    "27",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--parallel",
+    "1",
+    "--flash-attn",
+    "on",
+    "--cache-ram",
+    "0",
+    "--batch-size",
+    "2048",
+    "--reasoning",
+    "off",
+    "--threads",
+    "10",
+    "--threads-batch",
+    "12",
+    "--verbosity",
+    "4",
+    "--no-webui",
+    "--log-colors",
+    "off"
+  ],
+  "ubatch": 512,
+  "weights": [
+    {
+      "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+      "bytes": 24719106144,
+      "sha256": "df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6"
+    },
+    {
+      "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+      "bytes": 11520258240,
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    }
+  ],
+  "binary_sha256": "e2ce6507ef337900c6a23258599e4737806b7cf86d4a7db3232d9a1f0decc7c3",
+  "patch_sha256": "70ea23ba12c4de1f3487141fa68278ec3cbbf054475a2161454cacfb3df6585a",
+  "start_utc": 1797297981,
+  "gpu": "NVIDIA GeForce RTX 5080, 595.112.07, 16303 MiB"
+}

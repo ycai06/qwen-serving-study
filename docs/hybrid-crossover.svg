@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="610" viewBox="0 0 1180 610" role="img" aria-labelledby="title description">
+<title id="title">When does the extra checkpoint pay off?</title>
+<desc id="description">Median cumulative seconds saved on the RTX 5080 with CPU offload. Above zero favors the extra checkpoint. Solid lines show unchanged files. Dashed lines show edits to a middle function on request 4 and the penultimate function on request 6.</desc>
+<rect width="1180" height="610" fill="#000000"/>
+<text x="36" y="52" text-anchor="start" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700">When does the extra checkpoint pay off?</text>
+<text x="36" y="88" text-anchor="start" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400">Median cumulative seconds saved on the RTX 5080 with CPU offload. Above zero favors the extra checkpoint.</text>
+<polyline points="36,130 61,130 86,130" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="36" cy="130" r="4.5" fill="#FFFFFF"/>
+<circle cx="61" cy="130" r="4.5" fill="#FFFFFF"/>
+<circle cx="86" cy="130" r="4.5" fill="#FFFFFF"/>
+<text x="102" y="137" text-anchor="start" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400">Unchanged file</text>
+<polyline points="292,130 317,130 342,130" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="286" y="124" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="311" y="124" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="336" y="124" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="362" y="137" text-anchor="start" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400">Edits on requests 4 and 6</text>
+<text x="1144" y="137" text-anchor="end" fill="#808080" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400">18 files per size · Both policy orders</text>
+<text x="80" y="185" text-anchor="start" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">32 functions</text>
+<path d="M80 496h270" stroke="#303030" stroke-width="1.5"/>
+<text x="62" y="502" text-anchor="end" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">-1</text>
+<path d="M80 402h270" stroke="#808080" stroke-width="1.5"/>
+<text x="62" y="408" text-anchor="end" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">0</text>
+<path d="M80 308h270" stroke="#303030" stroke-width="1.5"/>
+<text x="62" y="314" text-anchor="end" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">+1</text>
+<path d="M80 214h270" stroke="#303030" stroke-width="1.5"/>
+<text x="62" y="220" text-anchor="end" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">+2</text>
+<text x="80" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">1</text>
+<text x="125" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">2</text>
+<text x="170" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">3</text>
+<text x="215" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">4</text>
+<text x="260" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">5</text>
+<text x="305" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">6</text>
+<text x="350" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">7</text>
+<g><title>32 functions, mixed, seconds · -0.72, -0.26, +0.17, -0.56, -0.13, +0.32, +0.81</title>
+<polyline points="80,469.57 125,426.89 170,386.32 215,454.27 260,414.57 305,372.06 350,325.9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="74" y="463.57" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="119" y="420.89" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="164" y="380.32" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="209" y="448.27" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="254" y="408.57" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="299" y="366.06" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="344" y="319.9" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="362" y="331.9" text-anchor="start" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">+0.81</text>
+</g>
+<g><title>32 functions, lookup, seconds · -0.72, -0.26, +0.15, +0.59, +1.05, +1.54, +1.98</title>
+<polyline points="80,469.42 125,426.4 170,388.13 215,346.83 260,303.36 305,257.48 350,216.35" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="80" cy="469.42" r="4.5" fill="#FFFFFF"/>
+<circle cx="125" cy="426.4" r="4.5" fill="#FFFFFF"/>
+<circle cx="170" cy="388.13" r="4.5" fill="#FFFFFF"/>
+<circle cx="215" cy="346.83" r="4.5" fill="#FFFFFF"/>
+<circle cx="260" cy="303.36" r="4.5" fill="#FFFFFF"/>
+<circle cx="305" cy="257.48" r="4.5" fill="#FFFFFF"/>
+<circle cx="350" cy="216.35" r="4.5" fill="#FFFFFF"/>
+<text x="362" y="222.35" text-anchor="start" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">+1.98</text>
+</g>
+<text x="448" y="185" text-anchor="start" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">48 functions</text>
+<path d="M448 496h270" stroke="#303030" stroke-width="1.5"/>
+<path d="M448 402h270" stroke="#808080" stroke-width="1.5"/>
+<path d="M448 308h270" stroke="#303030" stroke-width="1.5"/>
+<path d="M448 214h270" stroke="#303030" stroke-width="1.5"/>
+<text x="448" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">1</text>
+<text x="493" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">2</text>
+<text x="538" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">3</text>
+<text x="583" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">4</text>
+<text x="628" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">5</text>
+<text x="673" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">6</text>
+<text x="718" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">7</text>
+<g><title>48 functions, mixed, seconds · -0.63, -0.24, +0.07, -0.64, -0.27, +0.10, +0.41</title>
+<polyline points="448,461.35 493,424.1 538,395.6 583,462.5 628,427.24 673,392.22 718,363.74" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="442" y="455.35" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="487" y="418.1" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="532" y="389.6" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="577" y="456.5" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="622" y="421.24" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="667" y="386.22" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="712" y="357.74" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="730" y="369.74" text-anchor="start" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">+0.41</text>
+</g>
+<g><title>48 functions, lookup, seconds · -0.72, -0.42, -0.15, +0.15, +0.47, +0.81, +1.06</title>
+<polyline points="448,469.61 493,441.78 538,415.88 583,388.09 628,357.96 673,325.47 718,301.99" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="448" cy="469.61" r="4.5" fill="#FFFFFF"/>
+<circle cx="493" cy="441.78" r="4.5" fill="#FFFFFF"/>
+<circle cx="538" cy="415.88" r="4.5" fill="#FFFFFF"/>
+<circle cx="583" cy="388.09" r="4.5" fill="#FFFFFF"/>
+<circle cx="628" cy="357.96" r="4.5" fill="#FFFFFF"/>
+<circle cx="673" cy="325.47" r="4.5" fill="#FFFFFF"/>
+<circle cx="718" cy="301.99" r="4.5" fill="#FFFFFF"/>
+<text x="730" y="307.99" text-anchor="start" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">+1.06</text>
+</g>
+<text x="816" y="185" text-anchor="start" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">96 functions</text>
+<path d="M816 496h270" stroke="#303030" stroke-width="1.5"/>
+<path d="M816 402h270" stroke="#808080" stroke-width="1.5"/>
+<path d="M816 308h270" stroke="#303030" stroke-width="1.5"/>
+<path d="M816 214h270" stroke="#303030" stroke-width="1.5"/>
+<text x="816" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">1</text>
+<text x="861" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">2</text>
+<text x="906" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">3</text>
+<text x="951" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">4</text>
+<text x="996" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">5</text>
+<text x="1041" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">6</text>
+<text x="1086" y="531" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">7</text>
+<g><title>96 functions, mixed, seconds · -0.66, -0.35, -0.08, -0.91, -0.56, -0.23, +0.09</title>
+<polyline points="816,464.04 861,434.76 906,409.84 951,487.32 996,454.81 1041,423.23 1086,393.56" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<rect x="810" y="458.04" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="855" y="428.76" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="900" y="403.84" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="945" y="481.32" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="990" y="448.81" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="1035" y="417.23" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="1080" y="387.56" width="12" height="12" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
+<text x="1098" y="399.56" text-anchor="start" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">+0.09</text>
+</g>
+<g><title>96 functions, lookup, seconds · -0.68, -0.44, -0.17, +0.18, +0.58, +0.92, +1.23</title>
+<polyline points="816,465.54 861,443.69 906,417.79 951,384.73 996,347.55 1041,315.12 1086,286.75" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="816" cy="465.54" r="4.5" fill="#FFFFFF"/>
+<circle cx="861" cy="443.69" r="4.5" fill="#FFFFFF"/>
+<circle cx="906" cy="417.79" r="4.5" fill="#FFFFFF"/>
+<circle cx="951" cy="384.73" r="4.5" fill="#FFFFFF"/>
+<circle cx="996" cy="347.55" r="4.5" fill="#FFFFFF"/>
+<circle cx="1041" cy="315.12" r="4.5" fill="#FFFFFF"/>
+<circle cx="1086" cy="286.75" r="4.5" fill="#FFFFFF"/>
+<text x="1098" y="292.75" text-anchor="start" fill="#FFFFFF" font-family="monospace" font-size="18" font-weight="400">+1.23</text>
+</g>
+<text x="590" y="579" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400">Request number · The first request starts uncached</text>
+</svg>

@@ -1,10 +1,47 @@
 # How much code does Qwen read twice?
 
-**An extra llama.cpp checkpoint cut repeated work. How soon it saved time depended on the serving setup.** With Qwen4-35B-A3B on one RTX 5080, the default policy won all eight two-request comparisons on unchanged files. In a separate test on four files, the extra checkpoint pulled ahead on all four by the third follow-up.
+**Processing fewer tokens made individual follow-ups faster, but the initial request could erase the gain.** I tested where llama.cpp should save Qwen4-35B-A3B’s state when a coding assistant receives the same source file again.
 
-On CPU alone, the extra checkpoint was ahead by the **first follow-up** across 54 synthetic files after averaging both policy orders. An edit near the end still benefited, while a middle edit cost extra time. [CPU results](docs/cpu-results.md) · [Run the study](docs/reproduce.md)
+On a 96-function file, moving the last checkpoint from 4 to 32 tokens before the end cut processing from **516 to 32 tokens** for a new question. Across 64 files that saved a median **491 ms on the follow-up**. Including the initial request, the modified server took a median **40 ms longer** and won 26 of 64 comparisons. The 95% bootstrap interval ranged from 93 ms slower to 8 ms faster, so the total-time result is inconclusive.
 
-## Why the server repeats work
+[Checkpoint sweep](docs/placement-results.md) · [CPU and GPU comparison](docs/hybrid-results.md) · [Answer checks](docs/transfer-results.md) · [Reproduce](docs/reproduce.md)
+
+## When did an extra checkpoint pay off?
+
+I replayed the same 3,024 requests on CPU alone and on an RTX 5080 with some experts on the CPU. Each of 54 generated files was tested with seven questions, both with and without edits. Each policy ran first once per file and pattern. The chart shows the median time saved by adding a checkpoint 68 tokens from the end, including the initial request.
+
+![Median cumulative hybrid savings for 32, 48 and 96 functions, with and without edits](docs/hybrid-crossover.svg)
+
+On CPU alone, the extra checkpoint was ahead by the first follow-up for every file in both patterns after averaging policy orders. With GPU offload, it finished seven requests faster on **52 of 54 unchanged files** and **45 of 54 files with edits**. On the longest mixed sessions the median gain was only 0.09 seconds, and 11 of 18 files changed winners when the order reversed. I would keep the default for that workload without stronger evidence. The two runs shared a desktop with other workloads and took place on different days.
+
+## Can we move a checkpoint instead of adding one?
+
+The [second C++ patch](patches/placement.patch) kept the 516-token fallback and moved the four-token checkpoint. I compared four policies on 64 new files, with 13 prompt pairs per file. Each policy used the same executable and microbatch size. Times below are paired medians against stock for a new question on unchanged code. The table lists tail offsets. All payloads also include a checkpoint at token 13.
+
+| Checkpoints from the end | Saved state per prime | Follow-up | Both requests |
+|---|---:|---:|---:|
+| 516, 4 (stock) | 189.3 MiB | Reference | Reference |
+| 516, 68, 4 | 252.4 MiB | 312 ms faster | 402 ms slower |
+| 516, 68 | 189.3 MiB | 377 ms faster | 264 ms slower |
+| 516, 32 | 189.3 MiB | 491 ms faster | 40 ms slower |
+
+Moving a checkpoint held the snapshot payload constant but made identical repeats more expensive. The 32-token policy took 631 ms longer on the repeated follow-up. The default needed to process only four tokens.
+
+**The same line can fall on either side of a checkpoint.** When the penultimate function changed, the 32-token policy processed 516 tokens in 63 files. In file 15, changing `925` to `924` preserved two more tokens than in file 0. That reached the checkpoint at token 1,349 exactly. The server processed only 32 tokens.
+
+[Full timing and restore tables](docs/placement-results.md) · [Paired uncertainty estimates](docs/placement-uncertainty.md) · [Protocol](docs/placement-protocol.md)
+
+## Answer quality
+
+All 3,024 hybrid replay requests returned the expected integer. The larger sweep exposed errors. In file 44, the expected answer after an edit was 725. Stock and the 32-token policy returned 845. The other two policies returned 725. The uncached stock control was also wrong. Its answer matched the next function’s value, while the old target value was 305. A disagreement alone cannot tell us whether cache reuse caused an error. [Individual failures](docs/placement-results.md#exact-integer-checks) · [Separate CPython tests](docs/transfer-results.md)
+
+**A policy-dependent error appeared even without reuse.** On a fresh request for `item_59()`, the correct answer was 100. In a separate replay, stock returned 59 on all 28 attempts. Each other policy returned 100 on all 28. Each prime processed all 1,381 tokens without restoring a checkpoint. This is one selected prompt repeated under different batching conditions.
+
+On 84 harder CPython questions, the four policies together got **53 of 336 cached answers** and **50 of 336 uncached answers** right under an integer grammar. Of 136 disagreements, 99 left both answers wrong. Even the uncached answers varied across policies on 63 of 84 questions. These low scores limit what the lookup benchmarks can tell us about coding quality. [Transfer results and limitations](docs/transfer-results.md)
+
+## Earlier experiments
+
+### Why the server repeats work
 
 A coding assistant gets the same file and a new question. The prompts share 697 tokens, but the server resumes at token 193. **Why does it read 504 unchanged tokens again?**
 
@@ -16,7 +53,7 @@ The modified server saved an additional checkpoint at token 641, keeping the mod
 
 ![Comparison of five checkpoint policies for short questions and earlier code changes](docs/checkpoint-positions.png)
 
-## RTX 5080 with CPU expert offload
+### First RTX 5080 experiment with CPU expert offload
 
 Qwen4-35B-A3B carries a running state through parts of the model. After a change, the server can resume from a saved state that precedes the edit. The default server tries to save a checkpoint four tokens from the end and another one microbatch farther back. With a microbatch of 512, even a small change can send it 516 tokens back. [Model architecture](https://huggingface.co/Qwen/Qwen4-35B-A3B#model-overview) · [Server source](https://github.com/ggml-org/llama.cpp/blob/1579b02545274244eb159d204218d8dfab37baf0/tools/server/server-context.cpp#L4488-L4570)
 
@@ -46,7 +83,7 @@ Each policy scored **0/3** on the more demanding CPython examples. The 16-token 
 
 [Full breakdown and failure cases](docs/checkpoints.md) · [Seven-turn and answer-format checks](docs/diagnostics.md) · [CPython sources and labels](docs/holdout.md)
 
-## CPU-only extension
+### CPU-only extension
 
 I ran both policies in both orders on 18 files at each of three lengths. Each session started with an uncached request and included six follow-ups. The **mixed** sessions changed a middle function on request 4 and the penultimate function on request 6. Each edit changed the correct answer to the previous question.
 
@@ -64,7 +101,7 @@ Both policies returned the expected integer on every measured request (3,024 tot
 
 [Results by turn and order](docs/cpu-results.md) · [Protocol](docs/cpu-protocol.md) · [Runner](cpu_sessions.py) · [Raw CPU sessions](results/cpu/sessions.jsonl)
 
-## Where the question came from
+### Where the question came from
 
 In a separate client experiment, changing request IDs at the start of a prompt prevented reuse of the code that followed. Moving the ID behind the code reduced median follow-up latency on the longest synthetic files from **3.68 to 0.76 seconds**. The server still processed a median of **517 tokens** at each input length. That observation motivated the runtime experiment above.
 

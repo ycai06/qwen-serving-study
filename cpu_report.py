@@ -50,9 +50,9 @@ def validate(row, inputs=None):
             available.add(n)
 
 
-def load(path):
+def load(path, *, flags=CPU_FLAGS):
     config = json.loads((path / "config.json").read_text())
-    require(config["flags"] == CPU_FLAGS, "CPU flags changed")
+    require(config["flags"] == flags, "Server flags changed")
     require(
         config["weights"]
         == json.loads((ROOT / "results/checkpoints/weights.json").read_text()),
