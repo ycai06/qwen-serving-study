@@ -13,3 +13,19 @@ This investigation starts from the selected [file 27 failure](transfer-results.m
 ## Evaluation boundary
 
 Keep the selected case separate from 256 fresh generated files. Half force the answer to 100. The rest use a different random three-digit value. Balance both groups across order positions. Test candidate fixes on the complete set after specifying the intervention. Report losses and gains against stock separately, including ordinary random prompts. Treat the two strata separately because neither is a representative production sample. The tests use local weights and a single server slot. Timing comparisons during diagnostics are out of scope.
+
+## Repair test specified before fresh-file runs
+
+The initial controls showed that changing only V to F16 recovered 100 on the selected stock failure. Choose this as the primary workaround because it retains the stock schedule and changes only one flag. Compare four options on the original placement build with plain greedy decoding. Use Q8_0 for both K and V under stock and extra, Q8_0 keys with F16 values under v16, and F16 for both under kv16. The final two retain the original checkpoint schedule.
+
+For each block, shuffle eight new prompts together with the original and use the same order for each variant. Each group of four blocks balances all policy positions and adjacent predecessors. Warm up once on a short number question in a new server for each block and policy. Compare file-level exact answers, gains, losses and paired latency changes excluding the original. Report the original as a repeated positive control. Record the main CUDA KV allocation from the first startup log entry. That excludes other buffers and does not measure peak usage. This is a local experiment on synthetic short answers. Regressions or inconclusive accuracy evidence preclude a general recommendation to switch precision.
+
+## Independent CUDA patch test
+
+After diagnosing the reduction grid and looking at the first validation set, test a second fix on new data. Apply only [the minimal patch](../patches/mmq-no-split-k.patch) to the pinned upstream tree. The opt-in flag selects one CUDA block per tile for NVIDIA quantized matrix multiplies on the Stream-K path. Default behavior remains available in the same binary. This changes the within-tile accumulation schedule and avoids the separate cross-block reduction. It does not eliminate all shape-dependent arithmetic.
+
+Test the flag on and off with the default Q8_0 buffers and with only the value buffer switched to F16. Keep stock checkpointing enabled. Each process gets a warm-up, 16 fresh files, the original failure, and three CPython pairs with uncached controls. Shuffle the 17 lookup prompts together. Use four ordered blocks per cycle with the earlier balanced policy order. Each new block has four files per stratum, crossing a forced 100 or another random value with ordered or shuffled names. The target always has a two-digit suffix and a position from 10 to 95. Shuffled names ensure the suffix differs from the zero-based position. Analyze file accuracy, paired losses and gains and full-answer latency within this experiment. Report the original separately.
+
+For the library cases, regenerate the three CPython tasks starting at block 10,000. Use the same integer grammar. Counterbalance whether the uncached control precedes the pair or follows it. Compare cached and uncached accuracy and output differences within each policy. The source excerpts repeat. These comparisons broaden the regression check but cannot establish general model quality.
+
+Target 64 blocks. Stop before 01:18 UTC on December 16 if still running and retain only full four-block cycles. Do not select trials by answer or latency. Treat this as a follow-up study since the selected prompt influenced both interventions. The first 256-file study and this test have different inputs and builds.
