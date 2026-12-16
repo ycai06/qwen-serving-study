@@ -1,0 +1,224 @@
+diff --git a/ggml/src/ggml-cuda/ggml-cuda.cu b/ggml/src/ggml-cuda/ggml-cuda.cu
+index fbac41f..0ea33ae 100644
+--- a/ggml/src/ggml-cuda/ggml-cuda.cu
++++ b/ggml/src/ggml-cuda/ggml-cuda.cu
+@@ -180,6 +180,58 @@ static bool ggml_cuda_fusion_disabled() {
+     return disabled;
+ }
+ 
++// Single-process diagnostic: leave graph optimization and allocation dependencies
++// in place. A skipped start is only a candidate; testing whether it would fuse
++// via ggml_cuda_try_fuse would already launch the fused kernel.
++struct flip_fusion_probe {
++    struct counts {
++        unsigned long long skipped = 0;
++        unsigned long long fused   = 0;
++        std::string example;
++    };
++
++    static std::string read_name(const char * key) {
++        const char * value = std::getenv(key);
++        return value ? value : "";
++    }
++
++    const std::string skip_op   = read_name("FLIP_SKIP_OP");
++    const std::string skip_node = read_name("FLIP_SKIP_NODE");
++    const bool trace = ggml_cuda_env_flag("FLIP_FUSION_TRACE");
++    std::array<counts, GGML_OP_COUNT> stats{};
++    std::mutex lock;
++
++    bool skip(const ggml_tensor * node) const {
++        return !skip_op.empty() && (skip_op == "ALL" || skip_op == ggml_op_name(node->op)) &&
++               (skip_node.empty() || skip_node == node->name);
++    }
++
++    void record(const ggml_tensor * node, bool skipped) {
++        std::lock_guard<std::mutex> guard(lock);
++        auto & item = stats[node->op];
++        if (!item.skipped && !item.fused) {
++            item.example = node->name;
++        }
++        if (skipped) {
++            ++item.skipped;
++        } else {
++            ++item.fused;
++        }
++    }
++
++    ~flip_fusion_probe() {
++        // Counts cover all host dispatch decisions, including warm-up and graph
++        // capture. Replaying a captured CUDA graph does not revisit this code.
++        for (int op = 0; op < GGML_OP_COUNT; ++op) {
++            const auto & item = stats[op];
++            if (item.skipped || item.fused) {
++                std::fprintf(stderr, "flip fusion op=%s skipped=%llu fused=%llu example=%s\n",
++                    ggml_op_name(static_cast<ggml_op>(op)), item.skipped, item.fused, item.example.c_str());
++            }
++        }
++    }
++};
++
+ static bool ggml_cuda_p2p_enabled() {
+     static const bool enabled = ggml_cuda_env_set("GGML_CUDA_P2P");
+     return enabled;
+@@ -3436,7 +3488,13 @@ static void ggml_cuda_graph_evaluate_and_capture(ggml_backend_cuda_context * cud
+                     continue;
+                 }
+ 
+-                int nodes_to_skip = ggml_cuda_fusion_disabled() ? 0 : ggml_cuda_try_fuse(cuda_ctx, cgraph, i);
++                static flip_fusion_probe probe;
++                const bool disabled = ggml_cuda_fusion_disabled();
++                const bool skipped = !disabled && probe.skip(node);
++                const int nodes_to_skip = (disabled || skipped) ? 0 : ggml_cuda_try_fuse(cuda_ctx, cgraph, i);
++                if (probe.trace && (skipped || nodes_to_skip > 0)) {
++                    probe.record(node, skipped);
++                }
+ 
+                 if (nodes_to_skip != 0) {
+ #ifdef GGML_CUDA_DEBUG
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index d6be656..2f4c9e0 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -1,5 +1,10 @@
+ #include "server-context.h"
+ #include <atomic>
++#include "ggml-backend.h"
++#include <cstdio>
++#include <cstring>
++#include <fstream>
++#include <cstdlib>
+ #include <thread>
+ #include "base64.hpp"
+ #include "server-chat.h"
+@@ -1236,6 +1241,49 @@ private:
+ 
+     // load the model and initialize llama_context
+     // this may also be called to resume from sleeping state
++    // Single-slot diagnostic only. Each row is one token's contiguous F32 vector.
++    // A final-layer crop can yield only the last row. Never install this on a shared server.
++    static bool flip_eval(ggml_tensor * t, bool ask, void *) {
++        const char * dir = std::getenv("FLIP_DIR");
++        const char * name = ggml_get_name(t);
++        if (!dir || !(std::strncmp(name, "l_last-", 7) == 0 ||
++                      std::strncmp(name, "ffn_moe_logits-", 15) == 0 ||
++                      std::strncmp(name, "linear_attn_out-", 16) == 0 ||
++                      std::strncmp(name, "attn_output-", 12) == 0)) {
++            return ask ? false : true;
++        }
++        if (ask) return true;
++        if (t->type != GGML_TYPE_F32 || !ggml_is_contiguous(t)) {
++            std::fprintf(stderr, "flip skipped %s\n", name);
++            return true;
++        }
++        const std::string root = std::string(dir) + "/";
++        // An external single-user harness arms only one request at a time.
++        if (!std::ifstream(root + "armed").good()) return true;
++        if (std::ifstream(root + "select").good() &&
++                !std::ifstream(root + name + ".replace").good() &&
++                !std::ifstream(root + name + ".capture").good()) return true;
++        const size_t bytes = ggml_nbytes(t);
++        std::vector<unsigned char> buf(bytes);
++        ggml_backend_tensor_get(t, buf.data(), 0, bytes);
++        const std::string key = root + name;
++        std::ofstream out(key + ".bin", std::ios::binary | std::ios::app);
++        const auto pos = out.tellp();
++        if (pos < 0) std::abort();
++        out.write(reinterpret_cast<char *>(buf.data()), bytes);
++        if (!out.good()) std::abort();
++        std::ifstream patch(key + ".replace", std::ios::binary);
++        if (patch.good()) {
++            patch.seekg(pos);
++            patch.read(reinterpret_cast<char *>(buf.data()), bytes);
++            if (size_t(patch.gcount()) != bytes) std::abort();
++            ggml_backend_tensor_set(t, buf.data(), 0, bytes);
++        }
++        std::fprintf(stderr,"flip tensor %s %lld %lld %lld %lld %zu\n", name,
++            (long long)t->ne[0], (long long)t->ne[1], (long long)t->ne[2], (long long)t->ne[3], bytes);
++        return true;
++    }
++
+     bool load_model(common_params & params) {
+         load_progress_data load_progress_text  (this, "text_model");
+         load_progress_data load_progress_mmproj(this, "mmproj_model");
+@@ -1338,6 +1386,7 @@ private:
+             params_base.load_progress_callback_user_data = &load_progress_text;
+         }
+ 
++        if (std::getenv("FLIP_DIR")) params_base.cb_eval = flip_eval;
+         llama_init = common_init_from_params(params_base);
+ 
+         model_tgt = llama_init->model();
+@@ -4104,6 +4153,7 @@ private:
+                             if (slot.task->params.cache_prompt && !slot.task->is_stateless()) {
+                                 // reuse any previously computed tokens that are common with the new prompt
+                                 n_past = slot.prompt.tokens.get_common_prefix(input_tokens);
++                                SLT_TRC(slot, "study shared prefix = %d\n", n_past);
+ 
+                                 // the children start from the shared prefix, do not go past it
+                                 if (slot.task->n_tokens_shared > 0) {
+@@ -4491,9 +4541,20 @@ private:
+                         //  - 4
+                         // ref: https://github.com/ggml-org/llama.cpp/pull/20288
+                         if (do_checkpoint) {
+-                            static const int checkpoint_offsets[] = {4 + n_ubatch, 4};
+-
+-                            bool should_break = false;
++                            // For short edits, experiment with replacing the distant split
++                            // or keeping it as a fallback. The decode microbatch is unchanged.
++                            static const char * mode = std::getenv("QWEN_TAIL_POLICY");
++                            static const bool replace = mode && std::string(mode) == "replace";
++                            static const bool extra   = mode && std::string(mode) == "extra";
++                            const int near_offset = 4 + std::min<int>(64, n_ubatch);
++                            // Keep the distant fallback but move the final split instead of adding one.
++                            static const bool shift68 = mode && std::string(mode) == "shift68";
++                            static const bool shift32 = mode && std::string(mode) == "shift32";
++                            const int tail = shift68 ? near_offset : shift32 ? 4 + std::min<int>(28, n_ubatch) : 4;
++                            const int checkpoint_offsets[] = {replace ? near_offset : 4 + n_ubatch, tail};
++
++                            bool should_break = extra && slot.task->n_tokens() ==
++                                    slot.prompt.n_tokens() + std::min(n_batch, near_offset);
+                             for (int offset : checkpoint_offsets) {
+                                 const int n_last = std::min(n_batch, offset);
+                                 if (slot.task->n_tokens() == slot.prompt.n_tokens() + n_last) {
+@@ -4501,6 +4562,10 @@ private:
+                                     break;
+                                 }
+                             }
++                            const char * split = std::getenv("FLIP_SPLIT");
++                            if (split && slot.task->n_tokens() == slot.prompt.n_tokens() + std::atoi(split)) {
++                                should_break = true;
++                            }
+                             if (should_break) {
+                                 break;
+                             }
+@@ -4565,7 +4630,9 @@ private:
+                     // note: we create the checkpoint before calling llama_decode(), so the current batch is not
+                     //       yet processed and therefore it is not part of the checkpoint.
+                     if (do_checkpoint) {
+-                        create_checkpoint(slot, n_tokens_cur, pos_min, pos_max);
++                        if (!std::getenv("FLIP_NO_WRITE")) {
++                            create_checkpoint(slot, n_tokens_cur, pos_min, pos_max);
++                        }
+                     }
+                 }
+ 
+@@ -4638,6 +4705,7 @@ private:
+         SRV_DBG("n_batch (effective) = %d, off = %d\n", n_batch, off);
+ 
+         metrics_pre_decode();
++        SRV_TRC("flip batch = %d\n", int(batch.view.size()));
+ 
+         if (batch.size() == 0) {
+             SRV_WRN("%s", "no tokens to decode\n");
+@@ -4852,6 +4920,10 @@ private:
+             llama_token id;
+             {
+                 scoped_timer timer(t_sampl, n_sampl);
++                if (slot.stats.n_gen == 0 && llama_vocab_n_tokens(llama_model_get_vocab(model_tgt)) > 20) {
++                    const float * logits = llama_get_logits_ith(slot.ctx_tgt, tok_idx);
++                    if (logits) SLT_TRC(slot, "flip logits one = %.9g five = %.9g\n", logits[16], logits[20]);
++                }
+                 id = common_sampler_sample(slot.smpl.get(), slot.ctx_tgt, tok_idx);
+             }
+ 

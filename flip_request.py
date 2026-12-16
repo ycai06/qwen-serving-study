@@ -42,11 +42,11 @@ def first_candidates(choice):
     return top
 
 
-def run(base, prompt, log, *, scores=True):
+def run(base, prompt, log, *, scores=True, max_tokens=16):
     payload = {
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0,
-        "max_tokens": 16,
+        "max_tokens": max_tokens,
         "seed": 123,
         "cache_prompt": False,
     }

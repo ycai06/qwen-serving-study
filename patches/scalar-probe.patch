@@ -1,0 +1,54 @@
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index d6be656..c2f3211 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -1,4 +1,9 @@
+ #include "server-context.h"
+ #include <atomic>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <cmath>
++#include "ggml-backend.h"
+ #include <thread>
+ #include "base64.hpp"
+@@ -1237,4 +1242,33 @@ private:
+     // load the model and initialize llama_context
+     // this may also be called to resume from sleeping state
++    // Single-slot local diagnostic. After a short warm-up, intervene once,
++    // on the first 512-row projection only. Never use for ordinary serving.
++    static bool scalar_probe(ggml_tensor * t, bool ask, void *) {
++        if (ask) {
++            return std::strcmp(ggml_get_name(t), "linear_attn_out-0") == 0 &&
++                t->type == GGML_TYPE_F32 && t->ne[0] == 2048 && t->ne[1] == 512;
++        }
++        static bool done = false;
++        if (done) return true;
++        done = true;
++        const int steps = std::atoi(std::getenv("FLIP_ULP"));
++        const int chan = std::getenv("FLIP_CHANNEL") ? std::atoi(std::getenv("FLIP_CHANNEL")) : 7;
++        GGML_ASSERT(steps >= -32 && steps <= 32 && chan >= 0 && chan < t->ne[0]);
++        const size_t offset = size_t(chan)*t->nb[0];
++        float before;
++        ggml_backend_tensor_get(t, &before, offset, sizeof(before));
++        float after = before;
++        for (int i = 0; i < std::abs(steps); ++i) {
++            after = std::nextafter(after, steps < 0 ? -INFINITY : INFINITY);
++        }
++        ggml_backend_tensor_set(t, &after, offset, sizeof(after));
++        float verified;
++        ggml_backend_tensor_get(t, &verified, offset, sizeof(verified));
++        GGML_ASSERT(std::memcmp(&verified, &after, sizeof(after)) == 0);
++        std::fprintf(stderr, "flip single chan=%d steps=%d before=%.9g after=%.9g\n",
++                     chan, steps, before, after);
++        return true;
++    }
++
+     bool load_model(common_params & params) {
+         load_progress_data load_progress_text  (this, "text_model");
+@@ -1339,4 +1373,5 @@ private:
+         }
+ 
++        if (std::getenv("FLIP_ULP")) params_base.cb_eval = scalar_probe;
+         llama_init = common_init_from_params(params_base);
+ 

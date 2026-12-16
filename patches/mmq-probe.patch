@@ -1,0 +1,235 @@
+diff --git a/ggml/src/ggml-cuda/mmq.cu b/ggml/src/ggml-cuda/mmq.cu
+index e58c2fc..037bec5 100644
+--- a/ggml/src/ggml-cuda/mmq.cu
++++ b/ggml/src/ggml-cuda/mmq.cu
+@@ -263,6 +263,19 @@ void ggml_cuda_mul_mat_q(
+ 
+         J_best = ggml_cuda_mmq_get_J_best(src0->type, ncols_opt, fallback, cc, smpbo, prec_src1, &nthreads_best);
+     }
++    // Isolate column tiling of the first SSM output projection only.
++    const char * width = std::getenv("FLIP_WIDTH");
++    const char * columns = std::getenv("FLIP_COLUMNS");
++    if (width && !ids && !fallback && src0->type == GGML_TYPE_Q8_0 &&
++            std::strcmp(src0->name, "blk.0.ssm_out.weight") == 0 &&
++            (ne11 == 448 || ne11 == 512) && (!columns || std::atoi(columns) == ne11)) {
++        const int j = std::atoi(width);
++        GGML_ASSERT(j == 112 || j == 128);
++        const auto cfg = ggml_cuda_mmq_get_config(src0->type, j, fallback, cc, prec_src1);
++        GGML_ASSERT(cfg.type != GGML_TYPE_COUNT && mmq_get_nbytes_shared(cfg, cc) <= smpbo);
++        J_best = j;
++        nthreads_best = cfg.nthreads;
++    }
+     GGML_ASSERT(J_best > 0);
+ 
+     // A tile of size J can read in at most J - 1 extra columns.
+@@ -311,7 +324,7 @@ void ggml_cuda_mul_mat_q(
+             ne00, ne01, ne1, s01, ne11, s1,
+             ne02, ne12, s02, s12, s2,
+             ne03, ne13, s03, s13, s3,
+-            ntj, J_best, fusion_device};
++            ntj, src0->name, J_best, fusion_device};
+         ggml_cuda_mul_mat_q_switch_type(ctx, args, stream, prec_src1);
+         return;
+     }
+@@ -392,7 +405,7 @@ void ggml_cuda_mul_mat_q(
+         ne00, ne01, ne_get_rows, s01, ne_get_rows, s1,
+         ne02,    1, s02, s12, s2,
+         ne03, ne13, s03, s13, s3,
+-        ntj, J_best, fusion_device};
++        ntj, src0->name, J_best, fusion_device};
+ 
+     ggml_cuda_mul_mat_q_switch_type(ctx, args, stream, prec_src1);
+ }
+diff --git a/ggml/src/ggml-cuda/mmq.cuh b/ggml/src/ggml-cuda/mmq.cuh
+index 3bf2def..d624171 100644
+--- a/ggml/src/ggml-cuda/mmq.cuh
++++ b/ggml/src/ggml-cuda/mmq.cuh
+@@ -1,4 +1,7 @@
+ #pragma once
++#include <cstdlib>
++#include <cstring>
++#include <cstdio>
+ 
+ #include "common.cuh"
+ #include "mmid.cuh"
+@@ -1468,6 +1471,7 @@ struct mmq_args {
+     int64_t nchannels_x; int64_t nchannels_y; int64_t stride_channel_x; int64_t stride_channel_y; int64_t stride_channel_dst;
+     int64_t nsamples_x; int64_t nsamples_y; int64_t stride_sample_x; int64_t stride_sample_y; int64_t stride_sample_dst;
+     int64_t ntj;
++    const char * tensor_name;
+     int J_best; // Tile width in ne11(dense)/ne12(MoE) direction to use for optimal performance.
+     ggml_cuda_mm_fusion_args_device fusion = {}; // gate != nullptr selects the fused gate/up/GLU path
+ };
+@@ -1569,6 +1573,23 @@ static void launch_mul_mat_q(ggml_backend_cuda_context & ctx, const mmq_args & a
+         // Use a 512-thread budget per CU when the tiles do not fill the device.
+         nblocks_stream_k = std::min(nwork, nsm * std::max(1, 512 / config.nthreads));
+     }
++    // Diagnostic on one local NVIDIA device. One block per output tile
++    // prevents splitting its K reduction between blocks and the fixup pass.
++    static const char * which = std::getenv("FLIP_MMQ");
++    static const char * cols = std::getenv("FLIP_COLUMNS");
++    static const bool trace = std::getenv("FLIP_TRACE_MMQ") != nullptr;
++    const bool match = which && (std::strcmp(which, "all") == 0 ||
++        (std::strcmp(which, "dense") == 0 && !args.ids_dst) ||
++        std::strcmp(which, args.tensor_name) == 0);
++    const int original = nblocks_stream_k;
++    if (match && (!cols || std::atoi(cols) == args.ncols_y) && GGML_CUDA_CC_IS_NVIDIA(cc)) {
++        nblocks_stream_k = ntiles_dst;
++    }
++    if (trace && (match || std::strstr(args.tensor_name, "blk.0.") == args.tensor_name)) {
++        std::fprintf(stderr, "flip mmq %s cols=%lld J=%d I=%d tiles=%d default=%d blocks=%d\n",
++                args.tensor_name, (long long)args.ncols_y, int(config.J), int(config.I),
++                ntiles_dst, original, nblocks_stream_k);
++    }
+     const dim3 block_nums_stream_k(nblocks_stream_k, 1, 1);
+ 
+     const bool fixup_needed = ntiles_dst % block_nums_stream_k.x != 0;
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index d6be656..58a9f88 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -1,5 +1,10 @@
+ #include "server-context.h"
+ #include <atomic>
++#include "ggml-backend.h"
++#include <cstdio>
++#include <cstring>
++#include <fstream>
++#include <cstdlib>
+ #include <thread>
+ #include "base64.hpp"
+ #include "server-chat.h"
+@@ -1236,6 +1241,52 @@ private:
+ 
+     // load the model and initialize llama_context
+     // this may also be called to resume from sleeping state
++    // Single-slot diagnostic only. Each row is one token's contiguous F32 vector.
++    // A final-layer crop can yield only the last row. Never install this on a shared server.
++    static bool flip_eval(ggml_tensor * t, bool ask, void *) {
++        const char * dir = std::getenv("FLIP_DIR");
++        const char * name = ggml_get_name(t);
++        if (!dir || !(std::strcmp(name, "final_output-0") == 0 ||
++                      std::strcmp(name, "z-0") == 0 ||
++                      std::strcmp(name, "linear_attn_qkv_mixed-0") == 0 ||
++                      std::strncmp(name, "l_last-", 7) == 0 ||
++                      std::strncmp(name, "ffn_moe_logits-", 15) == 0 ||
++                      std::strncmp(name, "linear_attn_out-", 16) == 0 ||
++                      std::strncmp(name, "attn_output-", 12) == 0)) {
++            return ask ? false : true;
++        }
++        if (ask) return true;
++        if (t->type != GGML_TYPE_F32 || !ggml_is_contiguous(t)) {
++            std::fprintf(stderr, "flip skipped %s\n", name);
++            return true;
++        }
++        const std::string root = std::string(dir) + "/";
++        // An external single-user harness arms only one request at a time.
++        if (!std::ifstream(root + "armed").good()) return true;
++        if (std::ifstream(root + "select").good() &&
++                !std::ifstream(root + name + ".replace").good() &&
++                !std::ifstream(root + name + ".capture").good()) return true;
++        const size_t bytes = ggml_nbytes(t);
++        std::vector<unsigned char> buf(bytes);
++        ggml_backend_tensor_get(t, buf.data(), 0, bytes);
++        const std::string key = root + name;
++        std::ofstream out(key + ".bin", std::ios::binary | std::ios::app);
++        const auto pos = out.tellp();
++        if (pos < 0) std::abort();
++        out.write(reinterpret_cast<char *>(buf.data()), bytes);
++        if (!out.good()) std::abort();
++        std::ifstream patch(key + ".replace", std::ios::binary);
++        if (patch.good()) {
++            patch.seekg(pos);
++            patch.read(reinterpret_cast<char *>(buf.data()), bytes);
++            if (size_t(patch.gcount()) != bytes) std::abort();
++            ggml_backend_tensor_set(t, buf.data(), 0, bytes);
++        }
++        std::fprintf(stderr,"flip tensor %s %lld %lld %lld %lld %zu\n", name,
++            (long long)t->ne[0], (long long)t->ne[1], (long long)t->ne[2], (long long)t->ne[3], bytes);
++        return true;
++    }
++
+     bool load_model(common_params & params) {
+         load_progress_data load_progress_text  (this, "text_model");
+         load_progress_data load_progress_mmproj(this, "mmproj_model");
+@@ -1338,6 +1389,7 @@ private:
+             params_base.load_progress_callback_user_data = &load_progress_text;
+         }
+ 
++        if (std::getenv("FLIP_DIR")) params_base.cb_eval = flip_eval;
+         llama_init = common_init_from_params(params_base);
+ 
+         model_tgt = llama_init->model();
+@@ -4104,6 +4156,7 @@ private:
+                             if (slot.task->params.cache_prompt && !slot.task->is_stateless()) {
+                                 // reuse any previously computed tokens that are common with the new prompt
+                                 n_past = slot.prompt.tokens.get_common_prefix(input_tokens);
++                                SLT_TRC(slot, "study shared prefix = %d\n", n_past);
+ 
+                                 // the children start from the shared prefix, do not go past it
+                                 if (slot.task->n_tokens_shared > 0) {
+@@ -4491,9 +4544,20 @@ private:
+                         //  - 4
+                         // ref: https://github.com/ggml-org/llama.cpp/pull/20288
+                         if (do_checkpoint) {
+-                            static const int checkpoint_offsets[] = {4 + n_ubatch, 4};
+-
+-                            bool should_break = false;
++                            // For short edits, experiment with replacing the distant split
++                            // or keeping it as a fallback. The decode microbatch is unchanged.
++                            static const char * mode = std::getenv("QWEN_TAIL_POLICY");
++                            static const bool replace = mode && std::string(mode) == "replace";
++                            static const bool extra   = mode && std::string(mode) == "extra";
++                            const int near_offset = 4 + std::min<int>(64, n_ubatch);
++                            // Keep the distant fallback but move the final split instead of adding one.
++                            static const bool shift68 = mode && std::string(mode) == "shift68";
++                            static const bool shift32 = mode && std::string(mode) == "shift32";
++                            const int tail = shift68 ? near_offset : shift32 ? 4 + std::min<int>(28, n_ubatch) : 4;
++                            const int checkpoint_offsets[] = {replace ? near_offset : 4 + n_ubatch, tail};
++
++                            bool should_break = extra && slot.task->n_tokens() ==
++                                    slot.prompt.n_tokens() + std::min(n_batch, near_offset);
+                             for (int offset : checkpoint_offsets) {
+                                 const int n_last = std::min(n_batch, offset);
+                                 if (slot.task->n_tokens() == slot.prompt.n_tokens() + n_last) {
+@@ -4501,6 +4565,10 @@ private:
+                                     break;
+                                 }
+                             }
++                            const char * split = std::getenv("FLIP_SPLIT");
++                            if (split && slot.task->n_tokens() == slot.prompt.n_tokens() + std::atoi(split)) {
++                                should_break = true;
++                            }
+                             if (should_break) {
+                                 break;
+                             }
+@@ -4565,7 +4633,9 @@ private:
+                     // note: we create the checkpoint before calling llama_decode(), so the current batch is not
+                     //       yet processed and therefore it is not part of the checkpoint.
+                     if (do_checkpoint) {
+-                        create_checkpoint(slot, n_tokens_cur, pos_min, pos_max);
++                        if (!std::getenv("FLIP_NO_WRITE")) {
++                            create_checkpoint(slot, n_tokens_cur, pos_min, pos_max);
++                        }
+                     }
+                 }
+ 
+@@ -4638,6 +4708,7 @@ private:
+         SRV_DBG("n_batch (effective) = %d, off = %d\n", n_batch, off);
+ 
+         metrics_pre_decode();
++        SRV_TRC("flip batch = %d\n", int(batch.view.size()));
+ 
+         if (batch.size() == 0) {
+             SRV_WRN("%s", "no tokens to decode\n");
+@@ -4852,6 +4923,10 @@ private:
+             llama_token id;
+             {
+                 scoped_timer timer(t_sampl, n_sampl);
++                if (slot.stats.n_gen == 0 && llama_vocab_n_tokens(llama_model_get_vocab(model_tgt)) > 20) {
++                    const float * logits = llama_get_logits_ith(slot.ctx_tgt, tok_idx);
++                    if (logits) SLT_TRC(slot, "flip logits one = %.9g five = %.9g\n", logits[16], logits[20]);
++                }
+                 id = common_sampler_sample(slot.smpl.get(), slot.ctx_tgt, tok_idx);
+             }
+ 

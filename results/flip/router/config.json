@@ -1,0 +1,56 @@
+{
+  "experiment": "router",
+  "flags": [
+    "--fit",
+    "off",
+    "--n-gpu-layers",
+    "99",
+    "--n-cpu-moe",
+    "27",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--parallel",
+    "1",
+    "--flash-attn",
+    "on",
+    "--cache-ram",
+    "0",
+    "--batch-size",
+    "2048",
+    "--reasoning",
+    "off",
+    "--threads",
+    "10",
+    "--threads-batch",
+    "12",
+    "--verbosity",
+    "4",
+    "--no-webui",
+    "--log-colors",
+    "off"
+  ],
+  "weights": [
+    {
+      "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+      "bytes": 24719106144,
+      "sha256": "df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6"
+    },
+    {
+      "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+      "bytes": 11520258240,
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    }
+  ],
+  "gpu": "NVIDIA GeForce RTX 5080, 595.112.07, 16303 MiB",
+  "hashes": {
+    "libggml-cpu.so": "9a62d20f977af82b12c0a72c547fc68b1ca4bcd4276eef43391815f692a48cc4",
+    "libggml-cuda.so": "c298d465170c6d00a5a93c34cd025f7b7a13c0bdf31c27f9f2528c6e4c0d7d35",
+    "libllama-server-impl.so": "d4aa388ad215c42efbf24a28d84ad7a58d0f903dbd371e76e5cfb207a32c5f07",
+    "libllama.so": "ea39b4ce92b3c1ea9b6e292cae0b3a1015795045b179ecf9dea7a939cc73c07e",
+    "llama-server": "d725e2fcc5a166ff9708480792652b12d40288f8765284a9b59bd74835bde9a3"
+  }
+}

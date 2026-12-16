@@ -1,0 +1,56 @@
+{
+  "experiment": "windows",
+  "flags": [
+    "--fit",
+    "off",
+    "--n-gpu-layers",
+    "99",
+    "--n-cpu-moe",
+    "27",
+    "--ctx-size",
+    "4096",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--parallel",
+    "1",
+    "--flash-attn",
+    "on",
+    "--cache-ram",
+    "0",
+    "--batch-size",
+    "2048",
+    "--reasoning",
+    "off",
+    "--threads",
+    "10",
+    "--threads-batch",
+    "12",
+    "--verbosity",
+    "4",
+    "--no-webui",
+    "--log-colors",
+    "off"
+  ],
+  "weights": [
+    {
+      "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+      "bytes": 24719106144,
+      "sha256": "df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6"
+    },
+    {
+      "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+      "bytes": 11520258240,
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    }
+  ],
+  "gpu": "NVIDIA GeForce RTX 5080, 595.112.07, 16303 MiB",
+  "hashes": {
+    "libggml-cpu.so": "2502d59fca83b98749a9cc0dd8bfe24aef53f3c190a599446277bb7797b857e1",
+    "libggml-cuda.so": "3fb930762180d0c88394b07aa23e61542887086d0fa0fb8d30a8113b773eb3f0",
+    "libllama-server-impl.so": "b6cf08a6f0a7b84ad6ca86bf94f2fd2cd3d672461f5d6b2123754029734ec1e5",
+    "libllama.so": "b14f8534e1e6f79b7ae3cdefc02c1930d5ddfe5df9dab876af877c7f24735f19",
+    "llama-server": "c43e282ab4d224385de0fafea595fe36dcc75a5ae86a7d9f9ec78e63d525cc53"
+  }
+}

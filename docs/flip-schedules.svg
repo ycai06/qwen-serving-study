@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 270" role="img" aria-labelledby="title desc">
+<title id="title">Which schedules return 59?</title>
+<desc id="desc">Columns show tested split offsets in order, with the unmodified schedule first. White squares mark 59 and gray dots mark 100. Read the full table in flip-stress.md.</desc>
+<rect width="1040" height="270" rx="10" fill="#0D0D0D"/>
+<g fill="#FFFFFF" font-family="sans-serif" font-size="16">
+<text x="20" y="32" font-weight="bold">Where does the answer change?</text>
+<rect x="740" y="20" width="13" height="13" fill="#FFFFFF"/><text x="762" y="32">59</text>
+<circle cx="829" cy="26" r="3" fill="#808080"/><text x="840" y="32">100</text>
+<text x="1016" y="81" text-anchor="end">Correct</text>
+<text x="20" y="81">Offset</text>
+<text transform="translate(155,83) rotate(-90)" font-size="13" font-family="monospace">none</text>
+<text transform="translate(173,83) rotate(-90)" font-size="13" font-family="monospace">5</text>
+<text transform="translate(191,83) rotate(-90)" font-size="13" font-family="monospace">6</text>
+<text transform="translate(209,83) rotate(-90)" font-size="13" font-family="monospace">7</text>
+<text transform="translate(227,83) rotate(-90)" font-size="13" font-family="monospace">8</text>
+<text transform="translate(245,83) rotate(-90)" font-size="13" font-family="monospace">12</text>
+<text transform="translate(263,83) rotate(-90)" font-size="13" font-family="monospace">16</text>
+<text transform="translate(281,83) rotate(-90)" font-size="13" font-family="monospace">20</text>
+<text transform="translate(299,83) rotate(-90)" font-size="13" font-family="monospace">24</text>
+<text transform="translate(317,83) rotate(-90)" font-size="13" font-family="monospace">28</text>
+<text transform="translate(335,83) rotate(-90)" font-size="13" font-family="monospace">32</text>
+<text transform="translate(353,83) rotate(-90)" font-size="13" font-family="monospace">36</text>
+<text transform="translate(371,83) rotate(-90)" font-size="13" font-family="monospace">40</text>
+<text transform="translate(389,83) rotate(-90)" font-size="13" font-family="monospace">48</text>
+<text transform="translate(407,83) rotate(-90)" font-size="13" font-family="monospace">56</text>
+<text transform="translate(425,83) rotate(-90)" font-size="13" font-family="monospace">60</text>
+<text transform="translate(443,83) rotate(-90)" font-size="13" font-family="monospace">63</text>
+<text transform="translate(461,83) rotate(-90)" font-size="13" font-family="monospace">64</text>
+<text transform="translate(479,83) rotate(-90)" font-size="13" font-family="monospace">65</text>
+<text transform="translate(497,83) rotate(-90)" font-size="13" font-family="monospace">66</text>
+<text transform="translate(515,83) rotate(-90)" font-size="13" font-family="monospace">67</text>
+<text transform="translate(533,83) rotate(-90)" font-size="13" font-family="monospace">68</text>
+<text transform="translate(551,83) rotate(-90)" font-size="13" font-family="monospace">69</text>
+<text transform="translate(569,83) rotate(-90)" font-size="13" font-family="monospace">70</text>
+<text transform="translate(587,83) rotate(-90)" font-size="13" font-family="monospace">71</text>
+<text transform="translate(605,83) rotate(-90)" font-size="13" font-family="monospace">72</text>
+<text transform="translate(623,83) rotate(-90)" font-size="13" font-family="monospace">76</text>
+<text transform="translate(641,83) rotate(-90)" font-size="13" font-family="monospace">80</text>
+<text transform="translate(659,83) rotate(-90)" font-size="13" font-family="monospace">96</text>
+<text transform="translate(677,83) rotate(-90)" font-size="13" font-family="monospace">112</text>
+<text transform="translate(695,83) rotate(-90)" font-size="13" font-family="monospace">128</text>
+<text transform="translate(713,83) rotate(-90)" font-size="13" font-family="monospace">132</text>
+<text transform="translate(731,83) rotate(-90)" font-size="13" font-family="monospace">160</text>
+<text transform="translate(749,83) rotate(-90)" font-size="13" font-family="monospace">192</text>
+<text transform="translate(767,83) rotate(-90)" font-size="13" font-family="monospace">224</text>
+<text transform="translate(785,83) rotate(-90)" font-size="13" font-family="monospace">256</text>
+<text transform="translate(803,83) rotate(-90)" font-size="13" font-family="monospace">260</text>
+<text transform="translate(821,83) rotate(-90)" font-size="13" font-family="monospace">320</text>
+<text transform="translate(839,83) rotate(-90)" font-size="13" font-family="monospace">384</text>
+<text transform="translate(857,83) rotate(-90)" font-size="13" font-family="monospace">448</text>
+<text transform="translate(875,83) rotate(-90)" font-size="13" font-family="monospace">480</text>
+<text transform="translate(893,83) rotate(-90)" font-size="13" font-family="monospace">496</text>
+<text transform="translate(911,83) rotate(-90)" font-size="13" font-family="monospace">508</text>
+<text transform="translate(929,83) rotate(-90)" font-size="13" font-family="monospace">512</text>
+<text transform="translate(947,83) rotate(-90)" font-size="13" font-family="monospace">515</text>
+<text x="20" y="111">Stock</text>
+<rect x="144" y="99" width="14" height="14" rx="1"/>
+<circle cx="169" cy="106" r="3" fill="#808080"/>
+<rect x="180" y="99" width="14" height="14" rx="1"/>
+<rect x="198" y="99" width="14" height="14" rx="1"/>
+<circle cx="223" cy="106" r="3" fill="#808080"/>
+<rect x="234" y="99" width="14" height="14" rx="1"/>
+<circle cx="259" cy="106" r="3" fill="#808080"/>
+<circle cx="277" cy="106" r="3" fill="#808080"/>
+<circle cx="295" cy="106" r="3" fill="#808080"/>
+<circle cx="313" cy="106" r="3" fill="#808080"/>
+<circle cx="331" cy="106" r="3" fill="#808080"/>
+<circle cx="349" cy="106" r="3" fill="#808080"/>
+<circle cx="367" cy="106" r="3" fill="#808080"/>
+<circle cx="385" cy="106" r="3" fill="#808080"/>
+<circle cx="403" cy="106" r="3" fill="#808080"/>
+<circle cx="421" cy="106" r="3" fill="#808080"/>
+<circle cx="439" cy="106" r="3" fill="#808080"/>
+<rect x="450" y="99" width="14" height="14" rx="1"/>
+<circle cx="475" cy="106" r="3" fill="#808080"/>
+<circle cx="493" cy="106" r="3" fill="#808080"/>
+<circle cx="511" cy="106" r="3" fill="#808080"/>
+<circle cx="529" cy="106" r="3" fill="#808080"/>
+<circle cx="547" cy="106" r="3" fill="#808080"/>
+<circle cx="565" cy="106" r="3" fill="#808080"/>
+<circle cx="583" cy="106" r="3" fill="#808080"/>
+<circle cx="601" cy="106" r="3" fill="#808080"/>
+<circle cx="619" cy="106" r="3" fill="#808080"/>
+<circle cx="637" cy="106" r="3" fill="#808080"/>
+<rect x="648" y="99" width="14" height="14" rx="1"/>
+<rect x="666" y="99" width="14" height="14" rx="1"/>
+<circle cx="691" cy="106" r="3" fill="#808080"/>
+<circle cx="709" cy="106" r="3" fill="#808080"/>
+<circle cx="727" cy="106" r="3" fill="#808080"/>
+<circle cx="745" cy="106" r="3" fill="#808080"/>
+<circle cx="763" cy="106" r="3" fill="#808080"/>
+<circle cx="781" cy="106" r="3" fill="#808080"/>
+<circle cx="799" cy="106" r="3" fill="#808080"/>
+<circle cx="817" cy="106" r="3" fill="#808080"/>
+<circle cx="835" cy="106" r="3" fill="#808080"/>
+<circle cx="853" cy="106" r="3" fill="#808080"/>
+<circle cx="871" cy="106" r="3" fill="#808080"/>
+<circle cx="889" cy="106" r="3" fill="#808080"/>
+<circle cx="907" cy="106" r="3" fill="#808080"/>
+<circle cx="925" cy="106" r="3" fill="#808080"/>
+<circle cx="943" cy="106" r="3" fill="#808080"/>
+<text x="1016" y="111" text-anchor="end" font-family="monospace">38/45</text>
+<text x="20" y="144">Whole tiles</text>
+<circle cx="151" cy="139" r="3" fill="#808080"/>
+<circle cx="169" cy="139" r="3" fill="#808080"/>
+<circle cx="187" cy="139" r="3" fill="#808080"/>
+<circle cx="205" cy="139" r="3" fill="#808080"/>
+<circle cx="223" cy="139" r="3" fill="#808080"/>
+<circle cx="241" cy="139" r="3" fill="#808080"/>
+<circle cx="259" cy="139" r="3" fill="#808080"/>
+<circle cx="277" cy="139" r="3" fill="#808080"/>
+<circle cx="295" cy="139" r="3" fill="#808080"/>
+<circle cx="313" cy="139" r="3" fill="#808080"/>
+<circle cx="331" cy="139" r="3" fill="#808080"/>
+<circle cx="349" cy="139" r="3" fill="#808080"/>
+<circle cx="367" cy="139" r="3" fill="#808080"/>
+<circle cx="385" cy="139" r="3" fill="#808080"/>
+<circle cx="403" cy="139" r="3" fill="#808080"/>
+<circle cx="421" cy="139" r="3" fill="#808080"/>
+<circle cx="439" cy="139" r="3" fill="#808080"/>
+<circle cx="457" cy="139" r="3" fill="#808080"/>
+<rect x="468" y="132" width="14" height="14" rx="1"/>
+<circle cx="493" cy="139" r="3" fill="#808080"/>
+<circle cx="511" cy="139" r="3" fill="#808080"/>
+<circle cx="529" cy="139" r="3" fill="#808080"/>
+<circle cx="547" cy="139" r="3" fill="#808080"/>
+<rect x="558" y="132" width="14" height="14" rx="1"/>
+<circle cx="583" cy="139" r="3" fill="#808080"/>
+<circle cx="601" cy="139" r="3" fill="#808080"/>
+<circle cx="619" cy="139" r="3" fill="#808080"/>
+<circle cx="637" cy="139" r="3" fill="#808080"/>
+<circle cx="655" cy="139" r="3" fill="#808080"/>
+<rect x="666" y="132" width="14" height="14" rx="1"/>
+<circle cx="691" cy="139" r="3" fill="#808080"/>
+<circle cx="709" cy="139" r="3" fill="#808080"/>
+<rect x="720" y="132" width="14" height="14" rx="1"/>
+<circle cx="745" cy="139" r="3" fill="#808080"/>
+<circle cx="763" cy="139" r="3" fill="#808080"/>
+<rect x="774" y="132" width="14" height="14" rx="1"/>
+<circle cx="799" cy="139" r="3" fill="#808080"/>
+<circle cx="817" cy="139" r="3" fill="#808080"/>
+<circle cx="835" cy="139" r="3" fill="#808080"/>
+<circle cx="853" cy="139" r="3" fill="#808080"/>
+<circle cx="871" cy="139" r="3" fill="#808080"/>
+<circle cx="889" cy="139" r="3" fill="#808080"/>
+<rect x="900" y="132" width="14" height="14" rx="1"/>
+<rect x="918" y="132" width="14" height="14" rx="1"/>
+<circle cx="943" cy="139" r="3" fill="#808080"/>
+<text x="1016" y="144" text-anchor="end" font-family="monospace">38/45</text>
+<text x="20" y="177">F16 values</text>
+<circle cx="151" cy="172" r="3" fill="#808080"/>
+<circle cx="169" cy="172" r="3" fill="#808080"/>
+<circle cx="187" cy="172" r="3" fill="#808080"/>
+<circle cx="205" cy="172" r="3" fill="#808080"/>
+<circle cx="223" cy="172" r="3" fill="#808080"/>
+<rect x="234" y="165" width="14" height="14" rx="1"/>
+<circle cx="259" cy="172" r="3" fill="#808080"/>
+<circle cx="277" cy="172" r="3" fill="#808080"/>
+<circle cx="295" cy="172" r="3" fill="#808080"/>
+<circle cx="313" cy="172" r="3" fill="#808080"/>
+<circle cx="331" cy="172" r="3" fill="#808080"/>
+<circle cx="349" cy="172" r="3" fill="#808080"/>
+<circle cx="367" cy="172" r="3" fill="#808080"/>
+<circle cx="385" cy="172" r="3" fill="#808080"/>
+<circle cx="403" cy="172" r="3" fill="#808080"/>
+<circle cx="421" cy="172" r="3" fill="#808080"/>
+<circle cx="439" cy="172" r="3" fill="#808080"/>
+<circle cx="457" cy="172" r="3" fill="#808080"/>
+<circle cx="475" cy="172" r="3" fill="#808080"/>
+<circle cx="493" cy="172" r="3" fill="#808080"/>
+<circle cx="511" cy="172" r="3" fill="#808080"/>
+<circle cx="529" cy="172" r="3" fill="#808080"/>
+<circle cx="547" cy="172" r="3" fill="#808080"/>
+<circle cx="565" cy="172" r="3" fill="#808080"/>
+<circle cx="583" cy="172" r="3" fill="#808080"/>
+<circle cx="601" cy="172" r="3" fill="#808080"/>
+<circle cx="619" cy="172" r="3" fill="#808080"/>
+<circle cx="637" cy="172" r="3" fill="#808080"/>
+<circle cx="655" cy="172" r="3" fill="#808080"/>
+<circle cx="673" cy="172" r="3" fill="#808080"/>
+<circle cx="691" cy="172" r="3" fill="#808080"/>
+<circle cx="709" cy="172" r="3" fill="#808080"/>
+<rect x="720" y="165" width="14" height="14" rx="1"/>
+<circle cx="745" cy="172" r="3" fill="#808080"/>
+<circle cx="763" cy="172" r="3" fill="#808080"/>
+<circle cx="781" cy="172" r="3" fill="#808080"/>
+<circle cx="799" cy="172" r="3" fill="#808080"/>
+<circle cx="817" cy="172" r="3" fill="#808080"/>
+<circle cx="835" cy="172" r="3" fill="#808080"/>
+<circle cx="853" cy="172" r="3" fill="#808080"/>
+<circle cx="871" cy="172" r="3" fill="#808080"/>
+<circle cx="889" cy="172" r="3" fill="#808080"/>
+<circle cx="907" cy="172" r="3" fill="#808080"/>
+<circle cx="925" cy="172" r="3" fill="#808080"/>
+<circle cx="943" cy="172" r="3" fill="#808080"/>
+<text x="1016" y="177" text-anchor="end" font-family="monospace">43/45</text>
+<text x="20" y="210">Both</text>
+<circle cx="151" cy="205" r="3" fill="#808080"/>
+<circle cx="169" cy="205" r="3" fill="#808080"/>
+<circle cx="187" cy="205" r="3" fill="#808080"/>
+<circle cx="205" cy="205" r="3" fill="#808080"/>
+<circle cx="223" cy="205" r="3" fill="#808080"/>
+<circle cx="241" cy="205" r="3" fill="#808080"/>
+<circle cx="259" cy="205" r="3" fill="#808080"/>
+<circle cx="277" cy="205" r="3" fill="#808080"/>
+<circle cx="295" cy="205" r="3" fill="#808080"/>
+<circle cx="313" cy="205" r="3" fill="#808080"/>
+<circle cx="331" cy="205" r="3" fill="#808080"/>
+<circle cx="349" cy="205" r="3" fill="#808080"/>
+<rect x="360" y="198" width="14" height="14" rx="1"/>
+<circle cx="385" cy="205" r="3" fill="#808080"/>
+<circle cx="403" cy="205" r="3" fill="#808080"/>
+<circle cx="421" cy="205" r="3" fill="#808080"/>
+<circle cx="439" cy="205" r="3" fill="#808080"/>
+<circle cx="457" cy="205" r="3" fill="#808080"/>
+<circle cx="475" cy="205" r="3" fill="#808080"/>
+<circle cx="493" cy="205" r="3" fill="#808080"/>
+<circle cx="511" cy="205" r="3" fill="#808080"/>
+<circle cx="529" cy="205" r="3" fill="#808080"/>
+<circle cx="547" cy="205" r="3" fill="#808080"/>
+<circle cx="565" cy="205" r="3" fill="#808080"/>
+<circle cx="583" cy="205" r="3" fill="#808080"/>
+<circle cx="601" cy="205" r="3" fill="#808080"/>
+<circle cx="619" cy="205" r="3" fill="#808080"/>
+<circle cx="637" cy="205" r="3" fill="#808080"/>
+<circle cx="655" cy="205" r="3" fill="#808080"/>
+<circle cx="673" cy="205" r="3" fill="#808080"/>
+<circle cx="691" cy="205" r="3" fill="#808080"/>
+<circle cx="709" cy="205" r="3" fill="#808080"/>
+<circle cx="727" cy="205" r="3" fill="#808080"/>
+<circle cx="745" cy="205" r="3" fill="#808080"/>
+<circle cx="763" cy="205" r="3" fill="#808080"/>
+<circle cx="781" cy="205" r="3" fill="#808080"/>
+<circle cx="799" cy="205" r="3" fill="#808080"/>
+<circle cx="817" cy="205" r="3" fill="#808080"/>
+<circle cx="835" cy="205" r="3" fill="#808080"/>
+<circle cx="853" cy="205" r="3" fill="#808080"/>
+<circle cx="871" cy="205" r="3" fill="#808080"/>
+<circle cx="889" cy="205" r="3" fill="#808080"/>
+<circle cx="907" cy="205" r="3" fill="#808080"/>
+<circle cx="925" cy="205" r="3" fill="#808080"/>
+<circle cx="943" cy="205" r="3" fill="#808080"/>
+<text x="1016" y="210" text-anchor="end" font-family="monospace">44/45</text>
+<text x="20" y="249" font-size="14">Offset counts tokens remaining after the added split. Each column is one schedule on the same prompt.</text>
+</g></svg>

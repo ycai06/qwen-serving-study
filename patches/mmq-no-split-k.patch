@@ -2,16 +2,14 @@ diff --git a/ggml/src/ggml-cuda/mmq.cuh b/ggml/src/ggml-cuda/mmq.cuh
 index 3bf2def..f7ac302 100644
 --- a/ggml/src/ggml-cuda/mmq.cuh
 +++ b/ggml/src/ggml-cuda/mmq.cuh
-@@ -1,5 +1,7 @@
+@@ -1,4 +1,6 @@
  #pragma once
  
 +#include <cstdlib>
 +
  #include "common.cuh"
  #include "mmid.cuh"
- #include "unary.cuh"
-@@ -1564,7 +1566,14 @@ static void launch_mul_mat_q(ggml_backend_cuda_context & ctx, const mmq_args & a
-     GGML_ASSERT(ntiles_dst * blocks_per_ne00_fd.z < (1 << 30)); // Assert that variable kbc will not overflow.
+@@ -1565,5 +1567,12 @@ static void launch_mul_mat_q(ggml_backend_cuda_context & ctx, const mmq_args & a
  
      const int nwork = ntiles_dst * k_chunks; // Maximum number of CUDA blocks that can do useful work.
 -    int nblocks_stream_k = GGML_CUDA_CC_IS_NVIDIA(cc) && tiles_efficiency_percent >= 90 ? ntiles_dst : std::min(stream_k_blocks, nwork);
@@ -25,4 +23,16 @@ index 3bf2def..f7ac302 100644
 +    int nblocks_stream_k = whole_tiles ? ntiles_dst : std::min(stream_k_blocks, nwork);
      if (multi_block_cu && ntiles_dst < nsm) {
          // Use a 512-thread budget per CU when the tiles do not fill the device.
-         nblocks_stream_k = std::min(nwork, nsm * std::max(1, 512 / config.nthreads));
+diff --git a/tests/test-backend-ops.cpp b/tests/test-backend-ops.cpp
+index 520f314..01c80c4 100644
+--- a/tests/test-backend-ops.cpp
++++ b/tests/test-backend-ops.cpp
+@@ -13954,4 +13954,8 @@ static std::vector<std::unique_ptr<test_case>> make_test_cases_eval() {
+ 
+     test_cases.emplace_back(new test_mul_mat(GGML_TYPE_Q4_0, GGML_TYPE_F32, 2880, 32, 2880, {1, 1}, {1, 1}));
++    // First Qwen projection and partial column tiles used by the serving study.
++    for (int cols : {64, 340, 448, 512}) {
++        test_cases.emplace_back(new test_mul_mat(GGML_TYPE_Q8_0, GGML_TYPE_F32, 2048, cols, 4096, {1, 1}, {1, 1}));
++    }
+     test_cases.emplace_back(new test_mul_mat(GGML_TYPE_Q8_0, GGML_TYPE_F32, 2880, 32, 2880, {1, 1}, {1, 1}));
+     test_cases.emplace_back(new test_mul_mat(GGML_TYPE_MXFP4, GGML_TYPE_F32, 2880, 32, 2880, {1, 1}, {1, 1}));

@@ -6,6 +6,12 @@ On a 96-function file, moving the last checkpoint from 4 to 32 tokens before the
 
 [Checkpoint sweep](docs/placement-results.md) · [CPU and GPU comparison](docs/hybrid-results.md) · [Answer checks](docs/transfer-results.md) · [Reproduce](docs/reproduce.md)
 
+## Why did a fresh request return 59 instead of 100?
+
+Changing a batch boundary changed CUDA reduction order. With checkpoint writes suppressed and zero reuse, stock still returned `59` and the extra split returned `100`. In a separate test, changing a single first-layer value by one float32 step flipped the full answer. An opt-in CUDA patch fixed all 64 replays but lost four correct answers on 1,024 new files. I would keep the default.
+
+[Root cause and fix](docs/answer-flip.md) · [Regression results](docs/flip-generalize.md) · [Reproduce the probes](docs/flip-reproduce.md)
+
 ## When did an extra checkpoint pay off?
 
 I replayed the same 3,024 requests on CPU alone and on an RTX 5080 with some experts on the CPU. Each of 54 generated files was tested with seven questions, both with and without edits. Each policy ran first once per file and pattern. The chart shows the median time saved by adding a checkpoint 68 tokens from the end, including the initial request.

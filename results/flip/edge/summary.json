@@ -1,0 +1,2940 @@
+{
+  "config": {
+    "experiment": "edge",
+    "flags": [
+      "--fit",
+      "off",
+      "--n-gpu-layers",
+      "99",
+      "--n-cpu-moe",
+      "27",
+      "--ctx-size",
+      "4096",
+      "--cache-type-k",
+      "q8_0",
+      "--cache-type-v",
+      "q8_0",
+      "--parallel",
+      "1",
+      "--flash-attn",
+      "on",
+      "--cache-ram",
+      "0",
+      "--batch-size",
+      "2048",
+      "--reasoning",
+      "off",
+      "--threads",
+      "10",
+      "--threads-batch",
+      "12",
+      "--verbosity",
+      "4",
+      "--no-webui",
+      "--log-colors",
+      "off"
+    ],
+    "weights": [
+      {
+        "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+        "bytes": 24719106144,
+        "sha256": "df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6"
+      },
+      {
+        "file": "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+        "bytes": 11520258240,
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+      }
+    ],
+    "gpu": "NVIDIA GeForce RTX 5080, 595.112.07, 16303 MiB",
+    "hashes": {
+      "libggml-cpu.so": "9a62d20f977af82b12c0a72c547fc68b1ca4bcd4276eef43391815f692a48cc4",
+      "libggml-cuda.so": "c298d465170c6d00a5a93c34cd025f7b7a13c0bdf31c27f9f2528c6e4c0d7d35",
+      "libllama-server-impl.so": "d4aa388ad215c42efbf24a28d84ad7a58d0f903dbd371e76e5cfb207a32c5f07",
+      "libllama.so": "ea39b4ce92b3c1ea9b6e292cae0b3a1015795045b179ecf9dea7a939cc73c07e",
+      "llama-server": "d725e2fcc5a166ff9708480792652b12d40288f8765284a9b59bd74835bde9a3"
+    }
+  },
+  "numpy": "2.5.5",
+  "bits": 1068316474,
+  "rows": [
+    {
+      "delta": 0,
+      "id": "original",
+      "sha256": "882fb431b648252d4239e2d68fc385013664fead5bbea6ffd7ccca5e171395d9",
+      "answer": "5",
+      "finish": "length",
+      "prompt_n": 1381,
+      "cache_n": 0,
+      "restored": [],
+      "created": [],
+      "top": [
+        {
+          "id": 20,
+          "token": "5",
+          "logprob": -0.19393910467624664
+        },
+        {
+          "id": 16,
+          "token": "1",
+          "logprob": -1.791097640991211
+        },
+        {
+          "id": 18,
+          "token": "3",
+          "logprob": -5.951282501220703
+        },
+        {
+          "id": 22,
+          "token": "7",
+          "logprob": -6.025537490844727
+        },
+        {
+          "id": 24,
+          "token": "9",
+          "logprob": -6.31756591796875
+        },
+        {
+          "id": 23,
+          "token": "8",
+          "logprob": -7.044120788574219
+        },
+        {
+          "id": 17,
+          "token": "2",
+          "logprob": -7.102718353271484
+        },
+        {
+          "id": 21,
+          "token": "6",
+          "logprob": -8.242973327636719
+        },
+        {
+          "id": 332,
+          "token": "**",
+          "logprob": -8.523256301879883
+        },
+        {
+          "id": 760,
+          "token": "The",
+          "logprob": -8.824689865112305
+        }
+      ],
+      "batches": [
+        13,
+        852,
+        512,
+        4
+      ],
+      "raw": [
+        22.3624325,
+        23.9595909
+      ],
+      "replacement": "4ef16d5d8a297f15fad85675fdd3c47ec03153a1e4e05d7cf3f44a22372d145b"
+    },
+    {
+      "delta": 2,
+      "id": "original",
+      "sha256": "882fb431b648252d4239e2d68fc385013664fead5bbea6ffd7ccca5e171395d9",
+      "answer": "1",
+      "finish": "length",
+      "prompt_n": 1381,
+      "cache_n": 0,
+      "restored": [],
+      "created": [],
+      "top": [
+        {
+          "id": 16,
+          "token": "1",
+          "logprob": -0.046725865453481674
+        },
+        {
+          "id": 20,
+          "token": "5",
+          "logprob": -3.1289803981781006
+        },
+        {
+          "id": 332,
+          "token": "**",
+          "logprob": -7.581283092498779
+        },
+        {
+          "id": 24,
+          "token": "9",
+          "logprob": -7.6399359703063965
+        },
+        {
+          "id": 18,
+          "token": "3",
+          "logprob": -7.931497097015381
+        },
+        {
+          "id": 22,
+          "token": "7",
+          "logprob": -8.647228240966797
+        },
+        {
+          "id": 17,
+          "token": "2",
+          "logprob": -9.036279678344727
+        },
+        {
+          "id": 23,
+          "token": "8",
+          "logprob": -9.09967041015625
+        },
+        {
+          "id": 21,
+          "token": "6",
+          "logprob": -10.466931343078613
+        },
+        {
+          "id": 15,
+          "token": "0",
+          "logprob": -10.508056640625
+        }
+      ],
+      "batches": [
+        13,
+        852,
+        512,
+        4
+      ],
+      "raw": [
+        25.4801559,
+        22.3979015
+      ],
+      "replacement": "df7b1bae3372cb6b6d8b43708cf5b52b0c0b8427ba1802a8d96592a148c0535a"
+    },
+    {
+      "delta": 1,
+      "id": "original",
+      "sha256": "882fb431b648252d4239e2d68fc385013664fead5bbea6ffd7ccca5e171395d9",
+      "answer": "1",
+      "finish": "length",
+      "prompt_n": 1381,
+      "cache_n": 0,
+      "restored": [],
+      "created": [],
+      "top": [
+        {
+          "id": 16,
+          "token": "1",
+          "logprob": -0.046725865453481674
+        },
+        {
+          "id": 20,
+          "token": "5",
+          "logprob": -3.1289803981781006
+        },
+        {
+          "id": 332,
+          "token": "**",
+          "logprob": -7.581283092498779
+        },
+        {
+          "id": 24,
+          "token": "9",
+          "logprob": -7.6399359703063965
+        },
+        {
+          "id": 18,
+          "token": "3",
+          "logprob": -7.931497097015381
+        },
+        {
+          "id": 22,
+          "token": "7",
+          "logprob": -8.647228240966797
+        },
+        {
+          "id": 17,
+          "token": "2",
+          "logprob": -9.036279678344727
+        },
+        {
+          "id": 23,
+          "token": "8",
+          "logprob": -9.09967041015625
+        },
+        {
+          "id": 21,
+          "token": "6",
+          "logprob": -10.466931343078613
+        },
+        {
+          "id": 15,
+          "token": "0",
+          "logprob": -10.508056640625
+        }
+      ],
+      "batches": [
+        13,
+        852,
+        512,
+        4
+      ],
+      "raw": [
+        25.4801559,
+        22.3979015
+      ],
+      "replacement": "c3876b2a90957100efe8692c5dc96142ccebdeda77cdbbfb350b894c97d21463"
+    },
+    {
+      "delta": -1,
+      "id": "original",
+      "sha256": "882fb431b648252d4239e2d68fc385013664fead5bbea6ffd7ccca5e171395d9",
+      "answer": "1",
+      "finish": "length",
+      "prompt_n": 1381,
+      "cache_n": 0,
+      "restored": [],
+      "created": [],
+      "top": [
+        {
+          "id": 16,
+          "token": "1",
+          "logprob": -0.07371440529823303
+        },
+        {
+          "id": 20,
+          "token": "5",
+          "logprob": -2.7123920917510986
+        },
+        {
+          "id": 24,
+          "token": "9",
+          "logprob": -6.59957218170166
+        },
+        {
+          "id": 18,
+          "token": "3",
+          "logprob": -6.723450660705566
+        },
+        {
+          "id": 22,
+          "token": "7",
+          "logprob": -6.887301445007324
+        },
+        {
+          "id": 17,
+          "token": "2",
+          "logprob": -8.054572105407715
+        },
+        {
+          "id": 23,
+          "token": "8",
+          "logprob": -8.262080192565918
+        },
+        {
+          "id": 332,
+          "token": "**",
+          "logprob": -8.438406944274902
+        },
+        {
+          "id": 15,
+          "token": "0",
+          "logprob": -9.100050926208496
+        },
+        {
+          "id": 21,
+          "token": "6",
+          "logprob": -9.261921882629395
+        }
+      ],
+      "batches": [
+        13,
+        852,
+        512,
+        4
+      ],
+      "raw": [
+        25.6300545,
+        22.9913769
+      ],
+      "replacement": "338667304462836a847a90113fd01d368e2cdc7a612776c2c006c8eaa0f5bb1e"
+    },
+    {
+      "delta": -2,
+      "id": "original",
+      "sha256": "882fb431b648252d4239e2d68fc385013664fead5bbea6ffd7ccca5e171395d9",
+      "answer": "5",
+      "finish": "length",
+      "prompt_n": 1381,
+      "cache_n": 0,
+      "restored": [],
+      "created": [],
+      "top": [
+        {
+          "id": 20,
+          "token": "5",
+          "logprob": -0.3675934672355652
+        },
+        {
+          "id": 16,
+          "token": "1",
+          "logprob": -1.2273002862930298
+        },
+        {
+          "id": 24,
+          "token": "9",
+          "logprob": -5.559010982513428
+        },
+        {
+          "id": 23,
+          "token": "8",
+          "logprob": -5.909825801849365
+        },
+        {
+          "id": 22,
+          "token": "7",
+          "logprob": -6.003152370452881
+        },
+        {
+          "id": 332,
+          "token": "**",
+          "logprob": -6.350999355316162
+        },
+        {
+          "id": 18,
+          "token": "3",
+          "logprob": -6.747321605682373
+        },
+        {
+          "id": 15,
+          "token": "0",
+          "logprob": -6.829911708831787
+        },
+        {
+          "id": 21,
+          "token": "6",
+          "logprob": -7.113492488861084
+        },
+        {
+          "id": 17,
+          "token": "2",
+          "logprob": -8.619911193847656
+        }
+      ],
+      "batches": [
+        13,
+        852,
+        512,
+        4
+      ],
+      "raw": [
+        22.9850655,
+        23.8447723
+      ],
+      "replacement": "ab87e5bb06f2954eb8168a23f0650ea3809227743b424b53e0a8fd2222f6073f"
+    },
+    {
+      "delta": 4,
+      "id": "original",
+      "sha256": "882fb431b648252d4239e2d68fc385013664fead5bbea6ffd7ccca5e171395d9",
+      "answer": "1",
+      "finish": "length",
+      "prompt_n": 1381,
+      "cache_n": 0,
+      "restored": [],
+      "created": [],
+      "top": [
+        {
+          "id": 16,
+          "token": "1",
+          "logprob": -0.026036476716399193
+        },
+        {
+          "id": 20,
+          "token": "5",
+          "logprob": -3.8307201862335205
+        },
+        {
+          "id": 332,
+          "token": "**",
+          "logprob": -5.935210704803467
+        },
+        {
+          "id": 24,
+          "token": "9",
+          "logprob": -7.3491411209106445
+        },
+        {
+          "id": 22,
+          "token": "7",
+          "logprob": -8.797629356384277
+        },
+        {
+          "id": 17,
+          "token": "2",
+          "logprob": -8.801487922668457
+        },
+        {
+          "id": 18,
+          "token": "3",
+          "logprob": -8.81679630279541
+        },
+        {
+          "id": 23,
+          "token": "8",
+          "logprob": -9.23653507232666
+        },
+        {
+          "id": 15,
+          "token": "0",
+          "logprob": -9.771748542785645
+        },
+        {
+          "id": 21,
+          "token": "6",
+          "logprob": -10.259873390197754
+        }
+      ],
+      "batches": [
+        13,
+        852,
+        512,
+        4
+      ],
+      "raw": [
+        25.8762779,
+        22.0715942
+      ],
+      "replacement": "b8b73394f187074a0c9505718c5e2e9f4346bad2183ea7431ebc95a0d0086f26"
+    },
+    {
+      "delta": -4,
+      "id": "original",
+      "sha256": "882fb431b648252d4239e2d68fc385013664fead5bbea6ffd7ccca5e171395d9",
+      "answer": "5",
+      "finish": "length",
+      "prompt_n": 1381,
+      "cache_n": 0,
+      "restored": [],
+      "created": [],
+      "top": [
+        {
+          "id": 20,
+          "token": "5",
+          "logprob": -0.5663097500801086
+        },
+        {
+          "id": 16,
+          "token": "1",
+          "logprob": -0.8748195171356201
+        },
+        {
+          "id": 332,
+          "token": "**",
+          "logprob": -4.71622371673584
+        },
+        {
+          "id": 24,
+          "token": "9",
+          "logprob": -6.143799781799316
+        },
+        {
+          "id": 18,
+          "token": "3",
+          "logprob": -6.493199348449707
+        },
+        {
+          "id": 22,
+          "token": "7",
+          "logprob": -6.6404500007629395
+        },
+        {
+          "id": 23,
+          "token": "8",
+          "logprob": -7.618960380554199
+        },
+        {
+          "id": 17,
+          "token": "2",
+          "logprob": -8.881125450134277
+        },
+        {
+          "id": 21,
+          "token": "6",
+          "logprob": -9.038237571716309
+        },
+        {
+          "id": 248046,
+          "token": "",
+          "logprob": -9.215838432312012
+        }
+      ],
+      "batches": [
+        13,
+        852,
+        512,
+        4
+      ],
+      "raw": [
+        22.6014805,
+        22.9099903
+      ],
+      "replacement": "0527c247510e9056ef7078291b0f7cfb2b3b1a487817248119b15b639100e7a6"
+    },
+    {
+      "delta": 8,
+      "id": "original",
+      "sha256": "882fb431b648252d4239e2d68fc385013664fead5bbea6ffd7ccca5e171395d9",
+      "answer": "5",
+      "finish": "length",
+      "prompt_n": 1381,
+      "cache_n": 0,
+      "restored": [],
+      "created": [],
+      "top": [
+        {
+          "id": 20,
+          "token": "5",
+          "logprob": -0.20083127915859222
+        },
+        {
+          "id": 16,
+          "token": "1",
+          "logprob": -1.757414698600769
+        },
+        {
+          "id": 332,
+          "token": "**",
+          "logprob": -5.524195671081543
+        },
+        {
+          "id": 18,
+          "token": "3",
+          "logprob": -6.285033226013184
+        },
+        {
+          "id": 22,
+          "token": "7",
+          "logprob": -6.51375675201416
+        },
+        {
+          "id": 24,
+          "token": "9",
+          "logprob": -7.390053749084473
+        },
+        {
+          "id": 23,
+          "token": "8",
+          "logprob": -7.703856468200684
+        },
+        {
+          "id": 17,
+          "token": "2",
+          "logprob": -7.873974800109863
+        },
+        {
+          "id": 760,
+          "token": "The",
+          "logprob": -8.964821815490723
+        },
+        {
+          "id": 21,
+          "token": "6",
+          "logprob": -9.270718574523926
+        }
+      ],
+      "batches": [
+        13,
+        852,
+        512,
+        4
+      ],
+      "raw": [
+        21.9614983,
+        23.5180817
+      ],
+      "replacement": "1fd36f9a38af08385c103e95a56075f960a9e72abf02676f54e88dbdb7c5ea73"
+    },
+    {
+      "delta": -8,
+      "id": "original",
+      "sha256": "882fb431b648252d4239e2d68fc385013664fead5bbea6ffd7ccca5e171395d9",
+      "answer": "5",
+      "finish": "length",
+      "prompt_n": 1381,
+      "cache_n": 0,
+      "restored": [],
+      "created": [],
+      "top": [
+        {
+          "id": 20,
+          "token": "5",
+          "logprob": -0.29176759719848633
+        },
+        {
+          "id": 16,
+          "token": "1",
+          "logprob": -1.4154133796691895
+        },
+        {
+          "id": 24,
+          "token": "9",
+          "logprob": -5.249613285064697
+        },
+        {
+          "id": 23,
+          "token": "8",
+          "logprob": -6.429703235626221
+        },
+        {
+          "id": 22,
+          "token": "7",
+          "logprob": -6.607279300689697
+        },
+        {
+          "id": 18,
+          "token": "3",
+          "logprob": -6.816971302032471
+        },
+        {
+          "id": 17,
+          "token": "2",
+          "logprob": -7.673010349273682
+        },
+        {
+          "id": 332,
+          "token": "**",
+          "logprob": -8.305500984191895
+        },
+        {
+          "id": 21,
+          "token": "6",
+          "logprob": -8.996750831604004
+        },
+        {
+          "id": 19,
+          "token": "4",
+          "logprob": -10.004255294799805
+        }
+      ],
+      "batches": [
+        13,
+        852,
+        512,
+        4
+      ],
+      "raw": [
+        24.8821106,
+        26.0057564
+      ],
+      "replacement": "544d80818fe3f71fa9bfcb88a080d154e320618249b9fcfc23a8a58f167ae350"
+    },
+    {
+      "delta": 0,
+      "id": "original",
+      "sha256": "882fb431b648252d4239e2d68fc385013664fead5bbea6ffd7ccca5e171395d9",
+      "answer": "5",
+      "finish": "length",
+      "prompt_n": 1381,
+      "cache_n": 0,
+      "restored": [],
+      "created": [],
+      "top": [
+        {
+          "id": 20,
+          "token": "5",
+          "logprob": -0.19393910467624664
+        },
+        {
+          "id": 16,
+          "token": "1",
+          "logprob": -1.791097640991211
+        },
+        {
+          "id": 18,
+          "token": "3",
+          "logprob": -5.951282501220703
+        },
+        {
+          "id": 22,
+          "token": "7",
+          "logprob": -6.025537490844727
+        },
+        {
+          "id": 24,
+          "token": "9",
+          "logprob": -6.31756591796875
+        },
+        {
+          "id": 23,
+          "token": "8",
+          "logprob": -7.044120788574219
+        },
+        {
+          "id": 17,
+          "token": "2",
+          "logprob": -7.102718353271484
+        },
+        {
+          "id": 21,
+          "token": "6",
+          "logprob": -8.242973327636719
+        },
+        {
+          "id": 332,
+          "token": "**",
+          "logprob": -8.523256301879883
+        },
+        {
+          "id": 760,
+          "token": "The",
+          "logprob": -8.824689865112305
+        }
+      ],
+      "batches": [
+        13,
+        852,
+        512,
+        4
+      ],
+      "raw": [
+        22.3624325,
+        23.9595909
+      ],
+      "replacement": "4ef16d5d8a297f15fad85675fdd3c47ec03153a1e4e05d7cf3f44a22372d145b"
+    },
+    {
+      "delta": 2,
+      "id": "original",
+      "sha256": "882fb431b648252d4239e2d68fc385013664fead5bbea6ffd7ccca5e171395d9",
+      "answer": "1",
+      "finish": "length",
+      "prompt_n": 1381,
+      "cache_n": 0,
+      "restored": [],
+      "created": [],
+      "top": [
+        {
+          "id": 16,
+          "token": "1",
+          "logprob": -0.046725865453481674
+        },
+        {
+          "id": 20,
+          "token": "5",
+          "logprob": -3.1289803981781006
+        },
+        {
+          "id": 332,
+          "token": "**",
+          "logprob": -7.581283092498779
+        },
+        {
+          "id": 24,
+          "token": "9",
+          "logprob": -7.6399359703063965
+        },
+        {
+          "id": 18,
+          "token": "3",
+          "logprob": -7.931497097015381
+        },
+        {
+          "id": 22,
+          "token": "7",
+          "logprob": -8.647228240966797
+        },
+        {
+          "id": 17,
+          "token": "2",
+          "logprob": -9.036279678344727
+        },
+        {
+          "id": 23,
+          "token": "8",
+          "logprob": -9.09967041015625
+        },
+        {
+          "id": 21,
+          "token": "6",
+          "logprob": -10.466931343078613
+        },
+        {
+          "id": 15,
+          "token": "0",
+          "logprob": -10.508056640625
+        }
+      ],
+      "batches": [
+        13,
+        852,
+        512,
+        4
+      ],
+      "raw": [
+        25.4801559,
+        22.3979015
+      ],
+      "replacement": "df7b1bae3372cb6b6d8b43708cf5b52b0c0b8427ba1802a8d96592a148c0535a"
+    }
+  ],
+  "layers": [
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1,
+        "count": 1,
+        "peak": 1.4901161193847656e-08,
+        "hashes": [
+          "9d17e2d31022acc4c8fa7fecfa47456afb4c74ddaca17bd789db64b0df9aa49e",
+          "d65b4e3e7fdaf0df2583433f98089d381ccbea433fb481ab23d86e273379131a"
+        ],
+        "rms": 4.430250687363806e-12,
+        "last": 0.0
+      },
+      "ffn_moe_logits": {
+        "first": null,
+        "rows": 0,
+        "count": 0,
+        "peak": 0.0,
+        "hashes": [
+          "ee7889211f6b239d4e69a431595ad6b0f2ce5f8bc63216be584faae5dd77f058",
+          "ee7889211f6b239d4e69a431595ad6b0f2ce5f8bc63216be584faae5dd77f058"
+        ],
+        "rms": 0.0,
+        "last": 0.0,
+        "route": {
+          "changed": 0,
+          "excluded": 0,
+          "first": null,
+          "last": false
+        }
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1344,
+        "count": 3423355,
+        "peak": 0.00017060525715351105,
+        "hashes": [
+          "4a7e69cf23ea5285487a14be8d5471eca31e500bbe28b9395b15573df81cfb23",
+          "2402003494ca98b1decfa45b7192d9d2fe1f6b9e6345dc4185dead5a4e46ee7c"
+        ],
+        "rms": 1.4930815258107924e-06,
+        "last": 0.0
+      },
+      "ffn_moe_logits": {
+        "first": 45,
+        "rows": 778,
+        "count": 100473,
+        "peak": 0.005516529083251953,
+        "hashes": [
+          "db0cecb95ac2794734e710a2affd736e26d37aa8ce5a3592b784d13e006119e9",
+          "b031a55d353e43bef2276dff66df283e8e245897d5d04aab3346e5d75aaf0791"
+        ],
+        "rms": 6.330750256386243e-05,
+        "last": 0.0,
+        "route": {
+          "changed": 0,
+          "excluded": 0,
+          "first": null,
+          "last": false
+        }
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1365,
+        "count": 11087594,
+        "peak": 0.019881077110767365,
+        "hashes": [
+          "d87f99454c6201b9bc1d73b4f31174bf563e8ab90bbff12f35333cf874036db8",
+          "7b790a31d039f73bcdd99552d2e9052176b5fbe7bbc0d792593036baaee9348f"
+        ],
+        "rms": 0.00011298182097467112,
+        "last": 8.818578265761717e-05
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1360,
+        "count": 345888,
+        "peak": 0.06882810592651367,
+        "hashes": [
+          "e3f76a3ddc12f77b9627b0ab5d6f715acd250f852f2abd1e151e1d725f181c6c",
+          "635b556f955317ee11f605726654ea694e158c1f18a2fdbce8b40c7d0fdfeff7"
+        ],
+        "rms": 0.003514351387767314,
+        "last": 0.02822514211778911,
+        "route": {
+          "changed": 20,
+          "excluded": 0,
+          "first": 212,
+          "last": false
+        },
+        "ids": [
+          [
+            85,
+            177,
+            150,
+            92,
+            224,
+            164,
+            162,
+            159
+          ],
+          [
+            85,
+            177,
+            150,
+            92,
+            224,
+            164,
+            162,
+            75
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1365,
+        "count": 11181014,
+        "peak": 0.019173799082636833,
+        "hashes": [
+          "aa99c28eaa22473f18d9507b464a7080f427e6cb3389f3443138e8e49ffa02cd",
+          "9a174db66d46cffcf84c53d8fd6bd559140f8aa2965f028b8c4b7dc6763d04da"
+        ],
+        "rms": 0.00024250862180223492,
+        "last": 0.00021684197404142402
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1364,
+        "count": 349161,
+        "peak": 0.17739105224609375,
+        "hashes": [
+          "dcc906cf3e7d274f52a7642d41dc6998d0ecb21c8385aac92ca7b6128e065f2d",
+          "e811d1e7e005be1c3bb5abf39e369eac82f961a3060033b25b80f7adb81909a2"
+        ],
+        "rms": 0.0076490481225531815,
+        "last": 0.0032624518989217825,
+        "route": {
+          "changed": 69,
+          "excluded": 0,
+          "first": 44,
+          "last": false
+        },
+        "ids": [
+          [
+            234,
+            59,
+            115,
+            225,
+            60,
+            41,
+            17,
+            72
+          ],
+          [
+            234,
+            59,
+            115,
+            225,
+            60,
+            41,
+            17,
+            164
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206462,
+        "peak": 0.02006669482216239,
+        "hashes": [
+          "10e37d1333dfa78f2167fb933a8c746baae5a177a0006fcd7ed52c90bfa8742c",
+          "79e452c3f4987e238e7abb37055b4ba8eb1559418ee9e2992fc73de5adb78cb8"
+        ],
+        "rms": 0.00037410155285537926,
+        "last": 0.00023395579524601682
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350194,
+        "peak": 0.1476573944091797,
+        "hashes": [
+          "c20bea01175b4b0883ca3539573a1ba1374b7a9e5cdb1f5276a9bc2903a95397",
+          "b44eb603e6feef5380d418a49a27f322f7dc214b65bee61afa98a223cb1ec729"
+        ],
+        "rms": 0.008118432558213472,
+        "last": 0.0043231389120529816,
+        "route": {
+          "changed": 96,
+          "excluded": 1,
+          "first": 21,
+          "last": false
+        },
+        "ids": [
+          [
+            220,
+            65,
+            121,
+            230,
+            222,
+            73,
+            109,
+            16
+          ],
+          [
+            220,
+            65,
+            230,
+            121,
+            222,
+            73,
+            109,
+            213
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206588,
+        "peak": 0.033228158950805664,
+        "hashes": [
+          "504d5ba0c7d70ce16e04637b756373376ca04091baf468c039e43dce66ab9595",
+          "18d0c85aa0def690b791006ab4e756c52ca066d8b565e520d8182f62dde0185e"
+        ],
+        "rms": 0.0006015837318180991,
+        "last": 0.00031221031775168444
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350196,
+        "peak": 0.16221857070922852,
+        "hashes": [
+          "f3d842c7d53047b6bfa70b48396c0a454248ebb6d392ba4996227ece3458a236",
+          "e475c93ea333f9b1cfe93601dc60944d18eee4bea4c8dd055608552940bccf6f"
+        ],
+        "rms": 0.0094827620364901,
+        "last": 0.005737189182600091,
+        "route": {
+          "changed": 169,
+          "excluded": 0,
+          "first": 29,
+          "last": false
+        },
+        "ids": [
+          [
+            130,
+            199,
+            68,
+            160,
+            35,
+            188,
+            54,
+            106
+          ],
+          [
+            130,
+            199,
+            160,
+            68,
+            35,
+            188,
+            54,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206622,
+        "peak": 0.03585869073867798,
+        "hashes": [
+          "6b33813b3d299ef1c435d84fbfa1eedc016e153fa89ebaf011ef24df150cb3d7",
+          "abcde8abf0c8cd19043dd010be6684c9b9848a61637593c77111570fda0a95fd"
+        ],
+        "rms": 0.0007426301346921619,
+        "last": 0.0004903225942221157
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350197,
+        "peak": 0.24951457977294922,
+        "hashes": [
+          "3d82b31869fb21a0ff43b66a173580f1280a6a85f6aa84782c059abc6a80d321",
+          "3939b1a26f2e17c17484a9c79ee583d3546311c8785806f58966730df8267936"
+        ],
+        "rms": 0.015261603559828255,
+        "last": 0.004702008533527037,
+        "route": {
+          "changed": 230,
+          "excluded": 0,
+          "first": 23,
+          "last": false
+        },
+        "ids": [
+          [
+            163,
+            160,
+            173,
+            14,
+            175,
+            149,
+            192,
+            203
+          ],
+          [
+            163,
+            160,
+            173,
+            149,
+            14,
+            175,
+            114,
+            203
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206619,
+        "peak": 0.04024910926818848,
+        "hashes": [
+          "471583b13ad7032babf007f0f51415ff3584343c13f49ca76e2c38dec7301064",
+          "001e3e4102f49af09b558671cba864ae7f59ef98b0971d59bfd1ed1a484e95c3"
+        ],
+        "rms": 0.0008899893316441295,
+        "last": 0.000683527484277236
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350202,
+        "peak": 0.3417215347290039,
+        "hashes": [
+          "1d777e4646e504730d872fab177c5254fc0c3e1e080f0d47384579a0f3c7772d",
+          "a03dd217ab3638e8237b6331068c1b44449ea6d040496462414a9240b6afe823"
+        ],
+        "rms": 0.01982840098193236,
+        "last": 0.014682971754645252,
+        "route": {
+          "changed": 368,
+          "excluded": 0,
+          "first": 26,
+          "last": false
+        },
+        "ids": [
+          [
+            233,
+            220,
+            171,
+            248,
+            154,
+            231,
+            252,
+            13
+          ],
+          [
+            233,
+            220,
+            171,
+            248,
+            154,
+            231,
+            252,
+            89
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206613,
+        "peak": 0.04643809795379639,
+        "hashes": [
+          "ffa6b705d33f1ae296f901d99391cc4d57f4784a7461a3589b8b7be5638bb50a",
+          "2fc06c1b5d91ed3eb11defd64ae8a69b875f7adf256bacc9b50b3fb098be0dcc"
+        ],
+        "rms": 0.0010569783379171481,
+        "last": 0.0007207852132037245
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350200,
+        "peak": 0.3727531433105469,
+        "hashes": [
+          "52db669543c0646c764e1433425fb8f82b5c5bcac3f670be3c70593b390cfaae",
+          "d02a79df7c7d607f0d6939d3fbaf783871fed7a1935a14d4374163706b0e0adc"
+        ],
+        "rms": 0.01932792869060194,
+        "last": 0.015478448814147084,
+        "route": {
+          "changed": 309,
+          "excluded": 0,
+          "first": 23,
+          "last": false
+        },
+        "ids": [
+          [
+            96,
+            76,
+            144,
+            89,
+            86,
+            167,
+            185,
+            196
+          ],
+          [
+            96,
+            76,
+            144,
+            89,
+            86,
+            185,
+            167,
+            140
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206617,
+        "peak": 0.04678046703338623,
+        "hashes": [
+          "a34d9a0bb36d9b04de6687dd0c08fffc6a94e58dd2175472502f3d6d8fbf2554",
+          "4554db8d61c292908ad5e56ac9034f359b7d3dd442c3e8a8068dfa4f70b7c4c9"
+        ],
+        "rms": 0.001335251341869507,
+        "last": 0.0007326532215303405
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350202,
+        "peak": 0.27907562255859375,
+        "hashes": [
+          "bc233f226bae5aa5157695bf5f49dde864d66749b4964abb5b51f9d4403693b7",
+          "cef7b3999c5b9aadd17b460bf136a7867c160fd99cc66c9e612a894a6ce0e881"
+        ],
+        "rms": 0.01723485753742815,
+        "last": 0.008951205097463876,
+        "route": {
+          "changed": 334,
+          "excluded": 0,
+          "first": 23,
+          "last": false
+        },
+        "ids": [
+          [
+            184,
+            217,
+            220,
+            53,
+            187,
+            134,
+            181,
+            235
+          ],
+          [
+            184,
+            217,
+            220,
+            187,
+            181,
+            82,
+            134,
+            53
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206629,
+        "peak": 0.046888530254364014,
+        "hashes": [
+          "4a039d1f8b4975b320b8ce6e94a458c23efe320d7b41d6b444ae80cc76a5969f",
+          "ec40b8455e1c86536f32e7f27157d04619f3a28f0b7a4bfe3ac518870115ee7a"
+        ],
+        "rms": 0.0017455084383570228,
+        "last": 0.0007716436679851611
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350198,
+        "peak": 0.7163338661193848,
+        "hashes": [
+          "ab837c9d8e9ea60d52101c495bef41c00f60da7171bf4aaa838168e983dd8ffe",
+          "3d67be650e88e82730ce36dbf5adb628efb6185af2c3c59ce466068ee252ec5b"
+        ],
+        "rms": 0.029741346896730594,
+        "last": 0.011348247309049637,
+        "route": {
+          "changed": 418,
+          "excluded": 0,
+          "first": 26,
+          "last": false
+        },
+        "ids": [
+          [
+            12,
+            32,
+            34,
+            69,
+            25,
+            126,
+            218,
+            246
+          ],
+          [
+            12,
+            32,
+            34,
+            69,
+            25,
+            218,
+            126,
+            192
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206633,
+        "peak": 0.08299892768263817,
+        "hashes": [
+          "b9a4d3deded61f531dd4b329b0bcf121d70fb6d211cc1bd4d75a8e7f9485ddf7",
+          "44c0bba967bc73f13019d8b0171f4ccb06793ee1c9070fb84b114530eeb3594a"
+        ],
+        "rms": 0.002637025415326768,
+        "last": 0.0008842044761429718
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350201,
+        "peak": 0.5894489288330078,
+        "hashes": [
+          "7741d95a99675810aa6f081e44a5f8afd8a506b72c3f75b1196763977b148193",
+          "7ca7e7c320b30e60f87fb18a642dc5bcf85c6da7775679d2778f8376b647a55e"
+        ],
+        "rms": 0.03642262295515939,
+        "last": 0.01019535680458668,
+        "route": {
+          "changed": 531,
+          "excluded": 0,
+          "first": 26,
+          "last": false
+        },
+        "ids": [
+          [
+            118,
+            222,
+            160,
+            219,
+            136,
+            138,
+            119,
+            47
+          ],
+          [
+            118,
+            222,
+            219,
+            160,
+            136,
+            138,
+            47,
+            161
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206627,
+        "peak": 0.18276246078312397,
+        "hashes": [
+          "b1087d24d3d79e6edcc1990d7f236a10b0d2fbc610a2cdeff3578763cd7268c4",
+          "45004b374ade659e7904823b0e86d6dee4268dcb9b2a06d877195d1cacf91a57"
+        ],
+        "rms": 0.004001229839151899,
+        "last": 0.001249228698712323
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350203,
+        "peak": 1.1052436828613281,
+        "hashes": [
+          "e9a2e742f48d437d26b6a8be45e81210af6231b0777f0823091ffdabb94445f4",
+          "4c1e62a3477422b6b9c8a9291e0e9a8ae48430d7aee1655790dd9e88d875759d"
+        ],
+        "rms": 0.04874481521121548,
+        "last": 0.009854383300291697,
+        "route": {
+          "changed": 583,
+          "excluded": 0,
+          "first": 18,
+          "last": false
+        },
+        "ids": [
+          [
+            180,
+            76,
+            217,
+            116,
+            58,
+            49,
+            83,
+            52
+          ],
+          [
+            180,
+            76,
+            217,
+            116,
+            58,
+            49,
+            83,
+            253
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206631,
+        "peak": 0.23051973059773445,
+        "hashes": [
+          "761bafe94c04a706057f914c719d2b4964b850189a5fe5a083860a16592f06cc",
+          "a3735bd0bb1858b8f906a6af81b2096c66aca6a17fa6de6c983584e87e4b4ff0"
+        ],
+        "rms": 0.006861204387894108,
+        "last": 0.0019278706668386233
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350206,
+        "peak": 2.017862319946289,
+        "hashes": [
+          "e0c61ca989c052cf76b8bf2641c273950b3c839d3d6a9163d9949a638713a3e1",
+          "2862b2d9e9fdbf20b45b8419ddde2c999dc276e506d93ca5585463ee998f0dd0"
+        ],
+        "rms": 0.06168600105384371,
+        "last": 0.010016836182181443,
+        "route": {
+          "changed": 726,
+          "excluded": 0,
+          "first": 21,
+          "last": false
+        },
+        "ids": [
+          [
+            71,
+            143,
+            226,
+            239,
+            73,
+            105,
+            25,
+            253
+          ],
+          [
+            71,
+            143,
+            226,
+            239,
+            73,
+            105,
+            25,
+            131
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206647,
+        "peak": 0.40719862282276154,
+        "hashes": [
+          "a3ac67253294462e180d51ead5f3930887897c10936b08ba04e11eb4a110d602",
+          "f177f765df3096768eab13c062b2cba719b1781ea858028740c97a53e70afc13"
+        ],
+        "rms": 0.010378026603592721,
+        "last": 0.0027896189263493095
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350205,
+        "peak": 3.6312074661254883,
+        "hashes": [
+          "1a144da5338b82c86c27a32c2cb168097935e722b02d91051f72fa9905061b39",
+          "1b17e2e02103dbb7c6c7a494a465250dc4331fd21905dd3a5bcc92d6f68d506a"
+        ],
+        "rms": 0.04226726677549777,
+        "last": 0.009792394606146275,
+        "route": {
+          "changed": 526,
+          "excluded": 0,
+          "first": 50,
+          "last": false
+        },
+        "ids": [
+          [
+            215,
+            123,
+            25,
+            252,
+            222,
+            172,
+            212,
+            147
+          ],
+          [
+            215,
+            123,
+            25,
+            252,
+            222,
+            172,
+            212,
+            205
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206653,
+        "peak": 0.8301446102559566,
+        "hashes": [
+          "47071cb8a4d3ec19bf88718945c0cfd2779ae967e6b9316525973169d631d64a",
+          "a36fa844f3d69ab026599e8918cd769e63b038c25ae5df7b811eb10d853be54a"
+        ],
+        "rms": 0.013863801108734695,
+        "last": 0.003598173953828952
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350206,
+        "peak": 3.7985401153564453,
+        "hashes": [
+          "7412988a6efa458b18aae5e655f2b64c6e36e667fa4aa494c60ba7d75bd6f4d9",
+          "607e9b7866826b7fe18d10f767d553200335f4400977629d949687af838dced5"
+        ],
+        "rms": 0.13384174129921333,
+        "last": 0.012973452604175496,
+        "route": {
+          "changed": 879,
+          "excluded": 0,
+          "first": 28,
+          "last": false
+        },
+        "ids": [
+          [
+            183,
+            102,
+            234,
+            81,
+            253,
+            71,
+            23,
+            106
+          ],
+          [
+            183,
+            102,
+            234,
+            81,
+            71,
+            253,
+            23,
+            220
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206648,
+        "peak": 1.0177587866783142,
+        "hashes": [
+          "a662c1a4dad965a997ba096222d1a494f956bba53271748d11d119af6957c5c3",
+          "f6454c83dc482ea9f15c456ff9c60ba0bac2cbfd6aad2027204740d08b6363a8"
+        ],
+        "rms": 0.01836788036437002,
+        "last": 0.0050528588042985404
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350206,
+        "peak": 4.329225540161133,
+        "hashes": [
+          "bd6bcab779f14565114ece4a322cab1fd878853951d60a81026cf5f02475a742",
+          "d364e19c3a2a80ea794a78c78a789b8c63845b1fd1fe06bd540dc9e0112d2f4d"
+        ],
+        "rms": 0.19393420527588764,
+        "last": 0.018095005231298443,
+        "route": {
+          "changed": 1012,
+          "excluded": 0,
+          "first": 20,
+          "last": false
+        },
+        "ids": [
+          [
+            128,
+            182,
+            105,
+            62,
+            90,
+            76,
+            125,
+            248
+          ],
+          [
+            128,
+            182,
+            105,
+            62,
+            90,
+            76,
+            125,
+            197
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206652,
+        "peak": 1.7295001745224,
+        "hashes": [
+          "c385dd6db78008421f70ff85419f35a65990f71fdbe9c45d72d4ac7aa667fe5e",
+          "c8c2a834d98ee9a982c25543cbbda1ce8eb28f29442b1640e18d23a7566d09f7"
+        ],
+        "rms": 0.03488848751988914,
+        "last": 0.008896695621597553
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350207,
+        "peak": 4.447779655456543,
+        "hashes": [
+          "b4203f8ca229ad35644fd6d7f4c969b4f35724dd5aaa3b8be447d99a1ba0aeda",
+          "9b0eed4cbfc2e745e696806a5df52ad6e4b6869078f37757f580ea51601a74ca"
+        ],
+        "rms": 0.2091817541929729,
+        "last": 0.029218799684689354,
+        "route": {
+          "changed": 976,
+          "excluded": 0,
+          "first": 19,
+          "last": false
+        },
+        "ids": [
+          [
+            205,
+            231,
+            32,
+            86,
+            206,
+            101,
+            77,
+            225
+          ],
+          [
+            205,
+            231,
+            32,
+            86,
+            206,
+            77,
+            101,
+            223
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206652,
+        "peak": 2.4286892414093018,
+        "hashes": [
+          "4c873c3d442f21c38b1a350fba10b3b0e13565329425b7142bdbf91cdef25e9b",
+          "8e089e578fa0fb0ef513b214c499e9f1f0e1523da71fe4fb69d97afb23dda1f0"
+        ],
+        "rms": 0.04376990461102755,
+        "last": 0.011341506009513861
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350207,
+        "peak": 7.487133502960205,
+        "hashes": [
+          "78034f1e05d45948037b5b3963dde9c3839282fb2725a5a99a7031b059cd3f62",
+          "f2888235d484ee73acbd278c0d88c78ebf5614832c8045f44dbaf69b56d1c135"
+        ],
+        "rms": 0.16618373755832294,
+        "last": 0.024889354164162252,
+        "route": {
+          "changed": 954,
+          "excluded": 0,
+          "first": 22,
+          "last": false
+        },
+        "ids": [
+          [
+            159,
+            46,
+            103,
+            195,
+            138,
+            22,
+            155,
+            113
+          ],
+          [
+            159,
+            46,
+            103,
+            195,
+            138,
+            22,
+            155,
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206655,
+        "peak": 2.4792875051498413,
+        "hashes": [
+          "d918613446cc636f3c21125fa2caef25156512cb797ff6335aef323bd6406890",
+          "f2acdeade3882adb301be90851b8a753776f39f7810abae0567deb987a582f7c"
+        ],
+        "rms": 0.04957477598938261,
+        "last": 0.01194657878905443
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350206,
+        "peak": 6.595997333526611,
+        "hashes": [
+          "942c5c181090ba861351dbc4061a2124a092df67260d7bf5635e453033c04c73",
+          "0358bd92055c1f789405d1af5f72f81c182fb4274ad47f33dc2ef6b19bf8ac63"
+        ],
+        "rms": 0.29156933520968453,
+        "last": 0.05366225231106888,
+        "route": {
+          "changed": 1161,
+          "excluded": 0,
+          "first": 14,
+          "last": false
+        },
+        "ids": [
+          [
+            252,
+            107,
+            45,
+            87,
+            187,
+            85,
+            129,
+            28
+          ],
+          [
+            252,
+            107,
+            45,
+            87,
+            187,
+            85,
+            129,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206653,
+        "peak": 2.4955103993415833,
+        "hashes": [
+          "bc86ee82d9523ddd910136faa365a5e1964bc4f54d6cd4c497965526b4334e71",
+          "1de72fdbdc8eb50d2192c0d844fed634dd1835c04125b4161bbec981536ba3b7"
+        ],
+        "rms": 0.055891342954367956,
+        "last": 0.012998546725179487
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350208,
+        "peak": 6.891753196716309,
+        "hashes": [
+          "a9bce2c39c56b2a0ece9ab06cb497a77a189d622130ed7a577b09478a038e425",
+          "354b93199b6393915ce435e0cf546a8853f1bd0fba45a02ef1c77c2017c676d7"
+        ],
+        "rms": 0.41425156209064234,
+        "last": 0.02767021745215339,
+        "route": {
+          "changed": 1186,
+          "excluded": 0,
+          "first": 16,
+          "last": false
+        },
+        "ids": [
+          [
+            87,
+            66,
+            24,
+            15,
+            249,
+            119,
+            135,
+            93
+          ],
+          [
+            87,
+            66,
+            24,
+            15,
+            249,
+            109,
+            135,
+            228
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206651,
+        "peak": 4.534293353557587,
+        "hashes": [
+          "81e799076f9f1edd7f01580e6cda35961686df5b423c6052ecd39c9f94052728",
+          "a2e655e6fd9a00b77a03518366f8681cd67c83f29a46fd68290cb0be3e516723"
+        ],
+        "rms": 0.08225002594662104,
+        "last": 0.016356421300254057
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350208,
+        "peak": 6.910411834716797,
+        "hashes": [
+          "f20ff7059b79053bd91fa9c5f31a0c8d879d7d895a3b8ed14ca4b992a8b277ea",
+          "18f02b27d90b22856a0baf39a961925294ad1231cccb0f48a87980fe2231b9ba"
+        ],
+        "rms": 0.41841177881109837,
+        "last": 0.043615726629755144,
+        "route": {
+          "changed": 1183,
+          "excluded": 0,
+          "first": 17,
+          "last": false
+        },
+        "ids": [
+          [
+            187,
+            72,
+            99,
+            165,
+            236,
+            184,
+            118,
+            218
+          ],
+          [
+            187,
+            72,
+            99,
+            165,
+            236,
+            184,
+            249,
+            118
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206653,
+        "peak": 6.805234313011169,
+        "hashes": [
+          "18a9cc610f114b2b4d29a177c563ed254d222ee277bac5060e123498c5a30759",
+          "57872a9e125261034ce4e37b58383c4fe10be3f7edf189773d81add6b9b86e59"
+        ],
+        "rms": 0.12038948700610225,
+        "last": 0.02904315807450105
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350207,
+        "peak": 7.503680229187012,
+        "hashes": [
+          "51809da800a12f565edcf6d42324a7bcb8696a9c15f0c2f61a8e4615eed2eb59",
+          "e469ddfdf7e7dcf2a3e51f7209da11116d5c13508ddb24eba0fdf38af6e20fd1"
+        ],
+        "rms": 0.4357453185624415,
+        "last": 0.04138816809936016,
+        "route": {
+          "changed": 1089,
+          "excluded": 0,
+          "first": 16,
+          "last": false
+        },
+        "ids": [
+          [
+            96,
+            238,
+            139,
+            249,
+            5,
+            201,
+            60,
+            34
+          ],
+          [
+            96,
+            238,
+            139,
+            5,
+            249,
+            201,
+            60,
+            108
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206652,
+        "peak": 7.924227833747864,
+        "hashes": [
+          "fa3b21e4b78de893946645add1a4ae2ddace0256b5d6335e597412b095884683",
+          "a48814c8d051ba272140781035a7198bb6c6cb766c1ba2a0346271d09723848c"
+        ],
+        "rms": 0.1459862842345448,
+        "last": 0.0540049220014724
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350207,
+        "peak": 8.116831302642822,
+        "hashes": [
+          "9fe9718b612922960032667986de576a7b3c2e7f3c3fd57cdf31e08613764859",
+          "8a6e11230dd5cca2c426a90d099cd4347a5f6fa9468da1622df04c5f00d32844"
+        ],
+        "rms": 0.38694735942718866,
+        "last": 0.04488589336429442,
+        "route": {
+          "changed": 1134,
+          "excluded": 0,
+          "first": 14,
+          "last": true
+        },
+        "ids": [
+          [
+            164,
+            57,
+            237,
+            150,
+            120,
+            63,
+            147,
+            174
+          ],
+          [
+            164,
+            57,
+            237,
+            150,
+            120,
+            63,
+            147,
+            132
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206654,
+        "peak": 7.64995002746582,
+        "hashes": [
+          "8d8c8d6b094a2da39ac1110f8ec2bd9df43516e6a7608742fc0569b012359044",
+          "b5983f4934eb5866171a5878f1349111fa36571d188b8d2fea433f174a431dfd"
+        ],
+        "rms": 0.15658157958630256,
+        "last": 0.060073441945618845
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350206,
+        "peak": 7.7549357414245605,
+        "hashes": [
+          "e26ed623a7b733473eb2bea218e19799185579c8b1e191df3c5a2b9b59e7061c",
+          "a3c27d4db2384bd86a3e5cb9c1a817cb0262bcd90419784ed0c3d90e3b8b50f6"
+        ],
+        "rms": 0.402293906278667,
+        "last": 0.04451992459362323,
+        "route": {
+          "changed": 1229,
+          "excluded": 0,
+          "first": 16,
+          "last": true
+        },
+        "ids": [
+          [
+            41,
+            217,
+            38,
+            246,
+            85,
+            121,
+            114,
+            108
+          ],
+          [
+            41,
+            217,
+            38,
+            246,
+            114,
+            112,
+            121,
+            108
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206654,
+        "peak": 9.301164746284485,
+        "hashes": [
+          "63349373469204d5600a97f98782f7b8e373542c459809dc07e90da84c67309f",
+          "4d4185999ce6623b59b4bb479cbd5b8a2b779f7ef91708c6ae739ddf21ecf400"
+        ],
+        "rms": 0.19990016356731727,
+        "last": 0.07149395320301823
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350207,
+        "peak": 8.261317253112793,
+        "hashes": [
+          "28b094b6d02b5646f456864b2ccd5c46a0f603977524c6023094c579ed5f38f9",
+          "8d4c4e6802426de5c1587b22e82b556c091f98b2af101f02e835b8e9d382305b"
+        ],
+        "rms": 0.4883756005519182,
+        "last": 0.055607929487748106,
+        "route": {
+          "changed": 1284,
+          "excluded": 0,
+          "first": 18,
+          "last": false
+        },
+        "ids": [
+          [
+            55,
+            108,
+            83,
+            54,
+            153,
+            214,
+            122,
+            22
+          ],
+          [
+            55,
+            108,
+            83,
+            54,
+            214,
+            153,
+            122,
+            113
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206652,
+        "peak": 26.87111622095108,
+        "hashes": [
+          "a5b00733ffc7cbed18e0648cab54e9c6ed493638920cd0182cd719a76e1db760",
+          "7fc3da96af5d2679990c1df02cadf9945c4ab3c56412cf9f8f90e81c967f0a17"
+        ],
+        "rms": 0.2863410059279501,
+        "last": 0.10765918568953524
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350207,
+        "peak": 8.712077140808105,
+        "hashes": [
+          "166121fd6a5bb8b53bebbea6d9d32ae50ffbfb9bf2b99a6725496f7df99dd6ff",
+          "35f9d515707482939df4ddb355020925ed108c0161b069f2be48821b480740c7"
+        ],
+        "rms": 0.34381955226192595,
+        "last": 0.08240120568555155,
+        "route": {
+          "changed": 1228,
+          "excluded": 0,
+          "first": 16,
+          "last": true
+        },
+        "ids": [
+          [
+            245,
+            7,
+            200,
+            122,
+            94,
+            52,
+            16,
+            53
+          ],
+          [
+            245,
+            7,
+            122,
+            94,
+            200,
+            52,
+            16,
+            225
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206652,
+        "peak": 26.775835871696472,
+        "hashes": [
+          "618163710d564050ab738321f410791b60cede1869a153e1510384b60ca80fd5",
+          "d53767d2126b05bad8384685b91b74994fec73f0518e6412e4dfa405c06aa376"
+        ],
+        "rms": 0.2945098001427542,
+        "last": 0.1115017445482077
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350206,
+        "peak": 8.992491245269775,
+        "hashes": [
+          "422e73c1c64cf89d4c53b7e32a7f346b48975ebbe1cffe9bb4b64541aa4c4af9",
+          "bd40407eab0fc3e315d06a0925bf26694280cb81e82648e45afac6a676cf37b9"
+        ],
+        "rms": 0.5033927729034722,
+        "last": 0.08984311674842371,
+        "route": {
+          "changed": 1306,
+          "excluded": 0,
+          "first": 15,
+          "last": true
+        },
+        "ids": [
+          [
+            241,
+            103,
+            156,
+            187,
+            207,
+            71,
+            73,
+            80
+          ],
+          [
+            241,
+            103,
+            156,
+            187,
+            207,
+            71,
+            73,
+            120
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206655,
+        "peak": 26.478917121887207,
+        "hashes": [
+          "1c5c7fa97c79533a2be4560436815867e1d309d2d33a62a1169baef415dfb4a9",
+          "57a942695eed3bb0ad023c932c3789a8472ee21834d77f4d4cbd129df261aa3e"
+        ],
+        "rms": 0.304417822803279,
+        "last": 0.11356680177538704
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350208,
+        "peak": 8.457705020904541,
+        "hashes": [
+          "7c8a046a1b7d16c81666f1ebc67da1f94cb5d243687e11517fbb721a79466541",
+          "8cb145b480eaccbd4043acb43efe1120a8e6198c7df4831f2e1194aac1e976cc"
+        ],
+        "rms": 0.4488879453186869,
+        "last": 0.10919190499724783,
+        "route": {
+          "changed": 1297,
+          "excluded": 0,
+          "first": 13,
+          "last": false
+        },
+        "ids": [
+          [
+            231,
+            148,
+            62,
+            27,
+            230,
+            103,
+            120,
+            119
+          ],
+          [
+            231,
+            148,
+            62,
+            27,
+            230,
+            103,
+            120,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206652,
+        "peak": 26.101046030409634,
+        "hashes": [
+          "99c5e0b7085bafdf6bf897b50438a535839dd579b54eb9822908285318b71344",
+          "03ce750b46336e4b44a8acc0689ddcd9ea91b59a3bcfb2cfa76f56fc5770ec28"
+        ],
+        "rms": 0.36756331779332674,
+        "last": 0.14529940909233796
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350208,
+        "peak": 8.846387386322021,
+        "hashes": [
+          "8a57c3d222fdbb9ddc850b7560980663c0e26852d8dd7962c8654cef1cfdb31e",
+          "1b8742eaa604ba7d49dd22fc01b384ed095bf4bb89bed8c77a48f9d88d80502d"
+        ],
+        "rms": 0.4612718627713475,
+        "last": 0.12527124954174443,
+        "route": {
+          "changed": 1293,
+          "excluded": 0,
+          "first": 14,
+          "last": false
+        },
+        "ids": [
+          [
+            232,
+            177,
+            29,
+            88,
+            141,
+            185,
+            39,
+            157
+          ],
+          [
+            232,
+            177,
+            29,
+            88,
+            141,
+            185,
+            39,
+            19
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206654,
+        "peak": 25.7027258425951,
+        "hashes": [
+          "e02535dd1121da12894ef2340afb9477da25b15932c1de84fe3f57c925fef4d8",
+          "c84336bf292987d3110f54ce5d806b5909121f4ad63b0474bb7c53c4205ed775"
+        ],
+        "rms": 0.37349447452618434,
+        "last": 0.1499910733566146
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350206,
+        "peak": 11.321441173553467,
+        "hashes": [
+          "88460413109be063398c9df0186460125dc7b6d4ba53328b41540e27e28ce91d",
+          "9c517f3b86c032c13cb7c731f733f68aad1a791b86ccb86d4d1438ce60bf3966"
+        ],
+        "rms": 0.47501159135465404,
+        "last": 0.10915297039113542,
+        "route": {
+          "changed": 1300,
+          "excluded": 0,
+          "first": 14,
+          "last": false
+        },
+        "ids": [
+          [
+            54,
+            218,
+            41,
+            213,
+            253,
+            96,
+            44,
+            122
+          ],
+          [
+            54,
+            218,
+            41,
+            213,
+            253,
+            96,
+            44,
+            188
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206656,
+        "peak": 25.7078647762537,
+        "hashes": [
+          "30e1e9df43acc5403932b25fc7d06872375cd62eec389ebe0a240b588b3abbb2",
+          "5638c8f5f03a11e4c6bf20f0f79528bab6c549fe6295020b276c8593d33cae59"
+        ],
+        "rms": 0.3904137534786363,
+        "last": 0.1643823064901517
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350208,
+        "peak": 7.96089506149292,
+        "hashes": [
+          "4173aa5fd77b5e72a53a99d6f57d9e00b997ab5f4344c32969e02333b92e4df0",
+          "0c6fb82dfddbc2112953ac4c480f5756f79eaf25735455f5f30819e7e1f2bef8"
+        ],
+        "rms": 0.4274528453150178,
+        "last": 0.10631767954261377,
+        "route": {
+          "changed": 1306,
+          "excluded": 0,
+          "first": 16,
+          "last": false
+        },
+        "ids": [
+          [
+            59,
+            15,
+            254,
+            168,
+            25,
+            210,
+            87,
+            68
+          ],
+          [
+            59,
+            15,
+            254,
+            207,
+            68,
+            25,
+            210,
+            159
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206653,
+        "peak": 25.552265912294388,
+        "hashes": [
+          "ee925fd14546a257bf48fb7515056bc69f8cadfaae41f1b3195f30d752076929",
+          "f2f82cc00040f122c28529b8af357c907eaedc53327590894072f166887b1e83"
+        ],
+        "rms": 0.40120067776955215,
+        "last": 0.17354832350450147
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350207,
+        "peak": 7.699683666229248,
+        "hashes": [
+          "331ab055d32fdc7964f5d93047e1801d2b80d662f2a361dfefadf9f8dadd6e20",
+          "dafb06774e8e43c78cb57755d71239cc9d1df53dbb300e8c2d348cd93f51bfd8"
+        ],
+        "rms": 0.39994242161722393,
+        "last": 0.10481858335905016,
+        "route": {
+          "changed": 1307,
+          "excluded": 0,
+          "first": 15,
+          "last": true
+        },
+        "ids": [
+          [
+            161,
+            144,
+            215,
+            77,
+            164,
+            163,
+            207,
+            30
+          ],
+          [
+            161,
+            144,
+            215,
+            77,
+            163,
+            164,
+            207,
+            184
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206654,
+        "peak": 19.301037311553955,
+        "hashes": [
+          "e4f4f99ca878cf5789d5218cd5775b89db69c6fddce7d48cc8b0f00f88e89fc0",
+          "9a5eb9c62d31603bf2e423ba2b855019a027387996b2bdff710b6ed5f8deb3e2"
+        ],
+        "rms": 0.45308905239753033,
+        "last": 0.2145069354701919
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350208,
+        "peak": 7.053871154785156,
+        "hashes": [
+          "ad71262dc57708c555c4e7ad6889b79c118f2f8eff0e85dc343c7ef55fc065da",
+          "570f74958cb213fa221d693d989b574622fae4157e239b8db7606bb3e8519902"
+        ],
+        "rms": 0.3842731799859848,
+        "last": 0.10079968550215072,
+        "route": {
+          "changed": 1317,
+          "excluded": 0,
+          "first": 13,
+          "last": true
+        },
+        "ids": [
+          [
+            224,
+            84,
+            131,
+            167,
+            69,
+            43,
+            173,
+            122
+          ],
+          [
+            224,
+            84,
+            131,
+            167,
+            69,
+            43,
+            173,
+            103
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206652,
+        "peak": 19.418410003185272,
+        "hashes": [
+          "b0b2b79aae814f3ebda9ee923ff4eb7b856cee09c400227cf812a44787ab85a4",
+          "67b0df6173428db06af912d1821635f76a0047a0d3bc1edbc948f4df6cedb6c7"
+        ],
+        "rms": 0.4701857393943946,
+        "last": 0.2268517704001965
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350208,
+        "peak": 14.109410285949707,
+        "hashes": [
+          "89b44e166a008f1e8b2da219820e640a5959ea6ff246bcfa76766e66dcec1062",
+          "8955f667374a0c59c370dcce54647a54d8186cc4406e4a549f613547eb228f02"
+        ],
+        "rms": 0.45784927289840427,
+        "last": 0.11967210157247496,
+        "route": {
+          "changed": 1273,
+          "excluded": 0,
+          "first": 16,
+          "last": true
+        },
+        "ids": [
+          [
+            29,
+            236,
+            96,
+            189,
+            110,
+            63,
+            238,
+            30
+          ],
+          [
+            29,
+            30,
+            236,
+            96,
+            189,
+            73,
+            18,
+            238
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206654,
+        "peak": 19.389975666999817,
+        "hashes": [
+          "97edc3adff6d71962fdea07c45059ecb9a966677efde86826017487ea24584b0",
+          "4e390dc28f9f5d835782627bc81fda253e349ad57eebbfa5f92093492a24074d"
+        ],
+        "rms": 0.4873619195755509,
+        "last": 0.24595107112271328
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350208,
+        "peak": 6.8687140345573425,
+        "hashes": [
+          "6caf2ebdd4d3aba48915db7cebafc981d13714e53f91ae253cb0b9d4eb163e90",
+          "5a7b19bb7cbe17891a73fe2cf69471748aebf7cc4582fdf6567f8a60476d3f8b"
+        ],
+        "rms": 0.4253670415097915,
+        "last": 0.11496332268345757,
+        "route": {
+          "changed": 1285,
+          "excluded": 0,
+          "first": 16,
+          "last": true
+        },
+        "ids": [
+          [
+            231,
+            152,
+            223,
+            192,
+            140,
+            218,
+            166,
+            17
+          ],
+          [
+            231,
+            152,
+            223,
+            192,
+            17,
+            218,
+            140,
+            147
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206656,
+        "peak": 31.149898529052734,
+        "hashes": [
+          "c37baa9d953d47f572ad11ca40b9801e99eae07325eb3c9ee9841184007e69c6",
+          "5fcd1cc31c8fe9f6e892e399ec3f418f1f7d8bbb532439a78a54664cf1c6cd5f"
+        ],
+        "rms": 0.5538796129002127,
+        "last": 0.3511112307538327
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350208,
+        "peak": 13.485325813293457,
+        "hashes": [
+          "d9e3321c9d1dc9e42730b773d025e3140b78e0592dc0b234382625ab14db6fcb",
+          "b2d3d4c2392cecf3335375842965183455a735bb727974c57b045c982e4e4367"
+        ],
+        "rms": 0.2967663822936568,
+        "last": 0.14029179703203914,
+        "route": {
+          "changed": 1299,
+          "excluded": 0,
+          "first": 18,
+          "last": true
+        },
+        "ids": [
+          [
+            160,
+            175,
+            173,
+            240,
+            216,
+            20,
+            1,
+            211
+          ],
+          [
+            160,
+            175,
+            173,
+            216,
+            240,
+            211,
+            110,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206654,
+        "peak": 33.58096885681152,
+        "hashes": [
+          "6b49b614c095f00e7f4a08839c4e664471f69e100f941c383fc938229e45891a",
+          "60857d32e5a1bce53f465ff77279cba39c8fa1bd40af0d55cc8f10022cb76cbb"
+        ],
+        "rms": 0.5714161347010192,
+        "last": 0.3786464762179751
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350207,
+        "peak": 6.964920997619629,
+        "hashes": [
+          "c7aafbddc4aeed76ce00d36b6f221831cc67e92eecd194c26cd136fba4955658",
+          "6f7335ec17bc389c126fd1f82534b645d7777f34df730a71842bb00ba6dd197f"
+        ],
+        "rms": 0.24610556641506337,
+        "last": 0.12752961002064406,
+        "route": {
+          "changed": 1263,
+          "excluded": 0,
+          "first": 14,
+          "last": false
+        },
+        "ids": [
+          [
+            86,
+            12,
+            66,
+            217,
+            223,
+            84,
+            11,
+            102
+          ],
+          [
+            86,
+            12,
+            66,
+            217,
+            223,
+            84,
+            11,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "l_last": {
+        "first": 13,
+        "rows": 1368,
+        "count": 11206655,
+        "peak": 34.380313873291016,
+        "hashes": [
+          "48d6f6f647c49445889442ea2e5d3835076237185923cc523518264c7d217260",
+          "a7787717be1d47a58903a90cde5101c5b0501c7eac8141caac7d4b194c4ee3fa"
+        ],
+        "rms": 0.5973744269897427,
+        "last": 0.39812219631150947
+      },
+      "ffn_moe_logits": {
+        "first": 13,
+        "rows": 1368,
+        "count": 350208,
+        "peak": 7.140892028808594,
+        "hashes": [
+          "a9a83807e1d8582133757dea31c0c622ad067c1db42971cedcd873a4c9589273",
+          "3d733a56e68053e0f49fb9df89df5efa071f96ccda624a036e06fc853f42f610"
+        ],
+        "rms": 0.2585802677779903,
+        "last": 0.12631228050343743,
+        "route": {
+          "changed": 1247,
+          "excluded": 0,
+          "first": 14,
+          "last": true
+        },
+        "ids": [
+          [
+            214,
+            18,
+            90,
+            196,
+            205,
+            221,
+            151,
+            59
+          ],
+          [
+            214,
+            18,
+            90,
+            196,
+            221,
+            205,
+            151,
+            61
+          ]
+        ]
+      }
+    }
+  ]
+}

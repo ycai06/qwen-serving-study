@@ -8,7 +8,7 @@ if [[ ! -e "$src/.git" ]]; then
     git clone --branch b12977 --depth 1 https://github.com/ggml-org/llama.cpp.git "$src"
 fi
 patch="$PWD/patches/mmq-no-split-k.patch"
-patch_sha=fef9460c12f61f2f1762b5288d678678521d203c1b90e4fdf44410bdf65aebea
+patch_sha=3979b783b8f76a350a86cb0f527a10b3fdac6e9d77369aaee3e9cea42a7cf72c
 printf '%s  %s\n' "$patch_sha" "$patch" | sha256sum --check
 
 # Compare the entire worktree against a private index. Never reset, clean or
@@ -40,6 +40,6 @@ printf '%s  %s\n' "$patch_sha" "$patch" | sha256sum --check
 cmake -S "$src" -B .work/nosplit-build -G Ninja \
     -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_CUDA_ARCHITECTURES="${CUDA_ARCH:-120a-real}" \
-    -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TESTS=OFF \
+    -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TESTS=ON \
     -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF
-cmake --build .work/nosplit-build --target llama-server --parallel "${JOBS:-6}"
+cmake --build .work/nosplit-build --target llama-server test-backend-ops --parallel "${JOBS:-6}"

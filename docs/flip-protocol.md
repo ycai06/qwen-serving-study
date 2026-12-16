@@ -29,3 +29,11 @@ Test the flag on and off with the default Q8_0 buffers and with only the value b
 For the library cases, regenerate the three CPython tasks starting at block 10,000. Use the same integer grammar. Counterbalance whether the uncached control precedes the pair or follows it. Compare cached and uncached accuracy and output differences within each policy. The source excerpts repeat. These comparisons broaden the regression check but cannot establish general model quality.
 
 Target 64 blocks. Stop before 01:18 UTC on December 16 if still running and retain only full four-block cycles. Do not select trials by answer or latency. Treat this as a follow-up study since the selected prompt influenced both interventions. The first 256-file study and this test have different inputs and builds.
+
+## Schedule stress test
+
+Replay all 44 additional boundaries from the first controls and the unchanged schedule. Keep the stock checkpoint positions as batch boundaries while suppressing writes. Use the MMQ diagnostic build for its split control and compare default arithmetic, one block per tile throughout the affected MMQ path, F16 values and both. Each schedule runs the four policies in rotating balanced order. Each process handles the original, heldout-011 and heldout-212 from the first validation study, then the rename-only control. All four questions are fresh. Count exact answers and paired gains and losses against default arithmetic within a schedule. These files were deliberately selected to expose sensitivity. Schedules are correlated interventions on the same inputs.
+
+## Separating the two meanings of 59
+
+Select the seven schedules that returned 59 in the boundary controls, including stock. In each, test the original and every possible swap of name or position with another two-digit identifier (85 each). Shuffle the 171 questions per schedule with seed 930180 plus the offset, using zero for stock. Report exact matches and classify all errors by whether the response equals the target name suffix, its zero-based position, both or neither. The correct value remains 100. Reuse and writes stay off.
