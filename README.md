@@ -135,3 +135,7 @@ Python 3.11+ and the standard library are enough to check the saved data, rebuil
 | What can I verify? | [Raw measurements](results/checkpoints) · [Report code](report.py) · [Regression tests](tests/test_traces.py) |
 
 The server patch is a local research prototype for llama.cpp b12977. Source excerpts retain the [CPython license](fixtures/NOTICE.md) and [llama.cpp license](patches/llama.cpp-LICENSE). Model files are referenced by [content hash](results/checkpoints/weights.json).
+
+## License
+
+MIT for the code in this repository, see [LICENSE](LICENSE). The llama.cpp patches keep llama.cpp's own MIT notice ([patches/llama.cpp-LICENSE](patches/llama.cpp-LICENSE)), and CPython excerpts keep theirs ([fixtures/NOTICE.md](fixtures/NOTICE.md)).
